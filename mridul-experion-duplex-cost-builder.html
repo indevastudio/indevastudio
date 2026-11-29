@@ -797,11 +797,6 @@ const SECTIONS = [
       {id:"balsmall", room:"Balcony-2 & Balcony-4", name:"Bistro set", unit:"set", qty:2, rate:25000, on:false, src:"Optional · allowance",
        spec:"Outdoor bistro set (2 chairs + table), weatherproof."},
     ]},
-    {note:"Client brief \u2014 Main balcony (Balcony-1): greenery and lounge", items:[
-      {id:"mbgreen_x", room:"Balcony-1 (main)", name:"Greenery \u2014 planters, plants and drip watering", unit:"lumpsum", qty:1, on:true, rate:60000, src:"Allowance \u00b7 to confirm", spec:"Planters along the railing and a vertical garden panel, plants and drip irrigation. Allowance."},
-      {id:"mblounge_x", room:"Balcony-1 (main)", name:"Outdoor lounge seating with a coffee table", unit:"set", qty:1, on:true, rate:45000, src:"Allowance \u00b7 to confirm", spec:"Weather-proof outdoor sofa / chairs and table. Allowance."},
-      {id:"mbdecor_x", room:"Balcony-1 (main)", name:"Decorative features \u2014 wall cladding and outdoor lights", unit:"lumpsum", qty:1, on:true, rate:40000, src:"Allowance \u00b7 to confirm", spec:"Feature cladding on the balcony wall and outdoor wall lights. Flooring is not part of this BOQ."},
-    ]},
   ]
 },
 {
@@ -896,7 +891,7 @@ const CATEGORIES = [
   {id:"c_fees", label:"Design Fees", test:id=>id==="designexec",
    intro:"Design fees at ₹100/sq.ft. of carpet area."},
 ];
-const NEWCAT = {"woodpolish": "c_civil", "linen_x": "c_wood", "acprov_x": "c_serv", "speaker_x": "c_serv", "endwall_x": "c_wood", "maindoor_x": "c_wood", "extent_x": "c_civil", "understair_x": "c_wood", "foyerdemo_x": "c_civil", "liftwic_x": "c_wood", "liftshoe_x": "c_wood", "pwdoor_x": "c_wood", "lcarpet_x": "c_shop", "lchand_x": "c_shop", "lconcept_x": "c_wood", "island_x": "c_wood", "islandtop_x": "c_stone", "pantry_x": "c_wood", "appltower_x": "c_wood", "applgarage_x": "c_wood", "dwprov_x": "c_serv", "mb1btv_x": "c_wood", "mb1ctab_x": "c_furn", "mb1org_x": "c_hw", "mb1safe_x": "c_hw", "mb1vacc_x": "c_hw", "b1temple_x": "c_wood", "b1sofabed_x": "c_furn", "b2dress_x": "c_wood", "knstation_x": "c_wood", "kntop_x": "c_stone", "kntable_x": "c_furn", "mb2chest_x": "c_wood", "mb2org_x": "c_hw", "mb2safe_x": "c_hw", "mb2vacc_x": "c_hw", "mb2nook_x": "c_wood", "mb2shelf_x": "c_wood", "b4round_x": "c_furn", "b4trophy_x": "c_wood", "b4desk_x": "c_wood", "b4chair_x": "c_furn", "b3read_x": "c_furn", "b3books_x": "c_wood", "wcover_x": "c_wood", "mbgreen_x": "c_shop", "mblounge_x": "c_furn", "mbdecor_x": "c_civil"};
+const NEWCAT = {"woodpolish": "c_civil", "linen_x": "c_wood", "acprov_x": "c_serv", "speaker_x": "c_serv", "endwall_x": "c_wood", "maindoor_x": "c_wood", "extent_x": "c_civil", "understair_x": "c_wood", "foyerdemo_x": "c_civil", "liftwic_x": "c_wood", "liftshoe_x": "c_wood", "pwdoor_x": "c_wood", "lcarpet_x": "c_shop", "lchand_x": "c_shop", "lconcept_x": "c_wood", "island_x": "c_wood", "islandtop_x": "c_stone", "pantry_x": "c_wood", "appltower_x": "c_wood", "applgarage_x": "c_wood", "dwprov_x": "c_serv", "mb1btv_x": "c_wood", "mb1ctab_x": "c_furn", "mb1org_x": "c_hw", "mb1safe_x": "c_hw", "mb1vacc_x": "c_hw", "b1temple_x": "c_wood", "b1sofabed_x": "c_furn", "b2dress_x": "c_wood", "knstation_x": "c_wood", "kntop_x": "c_stone", "kntable_x": "c_furn", "mb2chest_x": "c_wood", "mb2org_x": "c_hw", "mb2safe_x": "c_hw", "mb2vacc_x": "c_hw", "mb2nook_x": "c_wood", "mb2shelf_x": "c_wood", "b4round_x": "c_furn", "b4trophy_x": "c_wood", "b4desk_x": "c_wood", "b4chair_x": "c_furn", "b3read_x": "c_furn", "b3books_x": "c_wood", "wcover_x": "c_wood"};
 ALL_ITEMS.forEach(it=>{ const c=NEWCAT[it.id]?CATEGORIES.find(c=>c.id===NEWCAT[it.id]):CATEGORIES.find(c=>c.test(it.id)); it._cat=c?c.id:null; });
 const UNCAT = ALL_ITEMS.filter(i=>!i._cat).map(i=>i.id); if(UNCAT.length) console.warn("Uncategorised:",UNCAT);
 function catItems(c){ return ALL_ITEMS.filter(i=>i._cat===c.id); }
