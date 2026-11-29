@@ -494,7 +494,6 @@ const SHOE = {
   Standard:{rate:1400, spec:"16.75mm pre-laminated HDHMR, HDF laminate shutters, fixed slanted shelves, Ozone hardware. Rate as per Indéva master BOQ."}
 };
 const CEIL = {
-  Gypsum:{rate:150, spec:"Gypsum board suspended ceiling: Saint-Gobain Gyproc 12.5mm board on Gyproc GI framing, cove / pelmet detail for concealed LED, jointing tape, POP punning and primer. Rate as per Indéva master BOQ."},
   POP:{rate:160, spec:"Plaster of Paris suspended ceiling on GI framing with chicken mesh, cove / pelmet detail for concealed LED, primer. Rate as per Indéva master BOQ."}
 };
 
@@ -836,7 +835,7 @@ function specOf(it){ return it.options ? it.options[it.selected].spec : it.spec;
 function secTotal(s){ let t=0; s.groups.forEach(g=>g.items.forEach(it=>{ if(it.on) t+=amtOf(it); })); return t; }
 function grandTotal(){ return SECTIONS.reduce((t,s)=>t+secTotal(s),0); }
 
-const STORAGE_KEY = 'mridulExperionDuplexCostBuilder_v5';
+const STORAGE_KEY = 'mridulExperionDuplexCostBuilder_v6';
 function saveState(){
   try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(Object.fromEntries(ALL_ITEMS.map(i=>[i.id,{on:i.on,selected:i.selected}])))); }catch(e){}
 }
@@ -869,7 +868,7 @@ const CATEGORIES = [
   {id:"c_civil", label:"Civil Work", test:id=>/^(kwall|kplaster|kdebris|wallmat)$/.test(id),
    intro:"Wall materials (cement, stone dust, etc.), breaking the kitchen wall for the open kitchen, plastering and debris removal. Flooring, doors, windows and bathroom work are not part of this BOQ."},
   {id:"c_ceiling", label:"False Ceiling", test:id=>/^(ceil\d+|ceilk|ply|covep\d+|covepatta)$/.test(id),
-   intro:"POP false ceiling room by room in the entire area except the washrooms (kitchen and utility rooms included), with gypsum as an alternative on each line, and ply support for fixtures. POP cove along every room boundary at ₹130/rft. Any room can be switched off (cove lighting under Electrical & Lighting goes with it)."},
+   intro:"POP false ceiling room by room in the entire area except the washrooms (kitchen and utility rooms included), and ply support for fixtures. POP cove along every room boundary at ₹130/rft. Any room can be switched off (cove lighting under Electrical & Lighting goes with it)."},
   {id:"c_elec", label:"Electrical & Lighting", test:id=>/^(elec|cove|spots|kled)$/.test(id),
    intro:"Electrical work at ₹160/sq.ft. on the carpet area, Philips spotlights, under-cabinet LED and (with the false ceiling) cove lighting."},
   {id:"c_paint", label:"Paint", test:id=>/^(paint)$/.test(id),
@@ -975,7 +974,7 @@ function panelOverview(){
       <b>Boards:</b> HDHMR (Action TESA / Greenpanel) for dry-area carcasses; 18mm BWP ply (Century / Greenply) for wet areas.<br>
       <b>Surfaces:</b> 1mm laminate (Merino / Greenlam), 1.2mm acrylic (Rehau / Merino Luxe), 2K PU paint (ICA / Sirca); 2mm PVC edge banding (Rehau).<br>
       <b>Hardware:</b> Hettich / Ebco (Ozone on Standard woodwork).<br>
-      <b>Civil:</b> Saint-Gobain Gyproc ceilings, Asian Paints Royale / Dulux / Berger Silk. <b>Lighting:</b> Philips.</div></div>
+      <b>Civil:</b> POP false ceilings on GI framing, Asian Paints Royale / Dulux / Berger Silk. <b>Lighting:</b> Philips.</div></div>
   </section>`;
 }
 
