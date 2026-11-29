@@ -556,7 +556,6 @@ const SECTIONS = [
     ]},
     {note:"Client brief (Nov 2026) \u2014 general requirements for the whole home", items:[
       {id:"linen_x", room:"Upper passage / loft", name:"Linen & quilt storage \u2014 seasonal bedding (6 ft \u00d7 8 ft)", unit:"sq.ft.", qty:48, on:true, selected:"Standard", src:"Allowance \u00b7 to confirm", options:LOOSE},
-      {id:"iron_x", room:"Utility room", name:"Ironing zone \u2014 wall-mounted fold-down ironing board with storage", unit:"No.", qty:1, on:true, rate:12000, src:"Allowance \u00b7 to confirm", spec:"Fold-down ironing board in a wall cabinet with a hook for the iron and a shelf for linen, fixed in the utility room. The ceiling drying racks for clothes are already in Section C."},
       {id:"acprov_x", room:"13 indoor units, both floors", name:"AC provision \u2014 copper piping, insulation, drain line and dedicated power point", unit:"point", qty:13, on:true, rate:8500, src:"Market rate \u00b7 to confirm", spec:"Concealed copper piping (up to 15 ft per point), nitrile insulation, PVC drain line to the nearest outlet and a dedicated 16A / 20A point, done before the false ceiling. Count: living (lower) 2, dining 1, kitchen 1, 3 lower bedrooms, upper lounge 2, kitchenette / family 1, 3 upper bedrooms."},
       {id:"speaker_x", room:"Living rooms, lounge, dining", name:"Audio speaker provision \u2014 in-ceiling back boxes and speaker wiring", unit:"point", qty:10, on:true, rate:4500, src:"Market rate \u00b7 to confirm", spec:"Speaker cable runs to an AV point, back boxes in the false ceiling for in-ceiling speakers. Speakers and amplifier excluded (choose separately)."},
       {id:"endwall_x", room:"Between the two end rooms (to confirm)", name:"Decorative wall treatment between both end rooms (10 ft \u00d7 9 ft)", unit:"sq.ft.", qty:90, on:true, selected:"Standard", src:"Allowance \u00b7 to confirm", options:PANEL},
@@ -652,8 +651,10 @@ const SECTIONS = [
        spec:"Aluminium G-profile handles for base units and SS bar handles for wall, loft and tall units. Allowance; final as per selection."},
     ]},
     {note:"Countertop, lighting & services", items:[
-      {id:"ktop", room:"Kitchen", name:"Countertop — granite / quartz with moulding and cut-outs", unit:"sq.ft.", qty:42, rate:250, on:true,
-       spec:"Installation of granite / quartz on the L-shaped counter, inclusive of moulding and sink / hob openings, approx. 19 ft × 2 ft + moulding. Rate as per Indéva master BOQ (labour + material; stone selection may change the rate)."},
+      {id:"ktop", room:"Kitchen", name:"Countertop installation — moulding and sink / hob cut-outs", unit:"sq.ft.", qty:42, rate:250, on:true,
+       spec:"Installation of the new stone on the L-shaped counter, inclusive of moulding and sink / hob openings, approx. 19 ft × 2 ft + moulding. Rate as per Indéva master BOQ. Stone supplied as per the next line."},
+      {id:"kmarble", room:"Kitchen", name:"New marble / stone for the kitchen counter — as per selection", unit:"sq.ft.", qty:42, rate:400, on:true, src:"As per selection",
+       spec:"Supply of new marble / stone for the L-shaped counter (approx. 42 sq.ft. incl. moulding), as per the client's selection. Considered at ₹400/sq.ft. for now; the final rate follows the stone chosen."},
       {id:"sink", room:"Kitchen", name:"Sink + sink mixer", unit:"set", qty:1, rate:9000, on:true, src:"Allowance",
        spec:"Single-bowl SS sink with drainboard (Carysil / Nirali) and a Jaquar sink mixer. Allowance; final per selection. This is the kitchen sink, not bathroom sanitaryware."},
       {id:"kled", room:"Kitchen", name:"Under-cabinet LED profile (Philips)", unit:"rft", qty:16, rate:180, on:true,
@@ -882,8 +883,8 @@ const CATEGORIES = [
    intro:"Everything made by our carpenters / factory: laminate kitchen, laminate wardrobes, the parents' storage unit, dressers, TV units, pooja unit, crockery, shoe and utility units, feature walls and bed-back panelling, vanities and study desks."},
   {id:"c_hw", label:"Hardware", test:id=>/^hw_/.test(id),
    intro:"Kitchen hardware (Hettich / Ebco), as per the client's selection: switched off until chosen. Wardrobe hardware is likewise as per selection."},
-  {id:"c_stone", label:"Stone & Plumbing", test:id=>/^(ktop|kplumb)$/.test(id),
-   intro:"Kitchen counter in granite / quartz and the kitchen plumbing fit-out on existing points."},
+  {id:"c_stone", label:"Stone & Plumbing", test:id=>/^(ktop|kmarble|kplumb)$/.test(id),
+   intro:"New marble / stone for the kitchen counter (as per selection, ₹400/sq.ft. for now), its installation, and the kitchen plumbing fit-out on existing points."},
   {id:"c_furn", label:"Loose Furniture", test:id=>/(bed|side|sofa|coffee|lounge)$/.test(id)||id==="dtable"||id==="lfurnallow",
    intro:"Beds, bedside tables, sofas, coffee tables, the dining table and lounge seating."},
   {id:"c_shop", label:"Shopping Items", test:id=>/^(chand|ctrack|cfabric|kblind|mesh|sink|dryer|mirrors|pwmirror|shower|balbig|balsmall)$/.test(id),
@@ -895,7 +896,7 @@ const CATEGORIES = [
   {id:"c_fees", label:"Project Handling Fees", test:id=>id==="designexec",
    intro:"Project handling fees (design + execution) at ₹100/sq.ft. of carpet area."},
 ];
-const NEWCAT = {"woodpolish": "c_civil", "linen_x": "c_wood", "iron_x": "c_hw", "acprov_x": "c_serv", "speaker_x": "c_serv", "endwall_x": "c_wood", "maindoor_x": "c_wood", "extent_x": "c_civil", "understair_x": "c_wood", "foyerdemo_x": "c_civil", "liftwic_x": "c_wood", "liftshoe_x": "c_wood", "pwdoor_x": "c_wood", "lcarpet_x": "c_shop", "lchand_x": "c_shop", "lconcept_x": "c_wood", "island_x": "c_wood", "islandtop_x": "c_stone", "pantry_x": "c_wood", "appltower_x": "c_wood", "applgarage_x": "c_wood", "dwprov_x": "c_serv", "mb1btv_x": "c_wood", "mb1ctab_x": "c_furn", "mb1org_x": "c_hw", "mb1safe_x": "c_hw", "mb1vacc_x": "c_hw", "b1temple_x": "c_wood", "b1sofabed_x": "c_furn", "b2dress_x": "c_wood", "knstation_x": "c_wood", "kntop_x": "c_stone", "kntable_x": "c_furn", "mb2chest_x": "c_wood", "mb2org_x": "c_hw", "mb2safe_x": "c_hw", "mb2vacc_x": "c_hw", "mb2nook_x": "c_wood", "mb2shelf_x": "c_wood", "b4round_x": "c_furn", "b4trophy_x": "c_wood", "b4desk_x": "c_wood", "b4chair_x": "c_furn", "b3read_x": "c_furn", "b3books_x": "c_wood", "wcover_x": "c_wood", "mbgreen_x": "c_shop", "mblounge_x": "c_furn", "mbdecor_x": "c_civil"};
+const NEWCAT = {"woodpolish": "c_civil", "linen_x": "c_wood", "acprov_x": "c_serv", "speaker_x": "c_serv", "endwall_x": "c_wood", "maindoor_x": "c_wood", "extent_x": "c_civil", "understair_x": "c_wood", "foyerdemo_x": "c_civil", "liftwic_x": "c_wood", "liftshoe_x": "c_wood", "pwdoor_x": "c_wood", "lcarpet_x": "c_shop", "lchand_x": "c_shop", "lconcept_x": "c_wood", "island_x": "c_wood", "islandtop_x": "c_stone", "pantry_x": "c_wood", "appltower_x": "c_wood", "applgarage_x": "c_wood", "dwprov_x": "c_serv", "mb1btv_x": "c_wood", "mb1ctab_x": "c_furn", "mb1org_x": "c_hw", "mb1safe_x": "c_hw", "mb1vacc_x": "c_hw", "b1temple_x": "c_wood", "b1sofabed_x": "c_furn", "b2dress_x": "c_wood", "knstation_x": "c_wood", "kntop_x": "c_stone", "kntable_x": "c_furn", "mb2chest_x": "c_wood", "mb2org_x": "c_hw", "mb2safe_x": "c_hw", "mb2vacc_x": "c_hw", "mb2nook_x": "c_wood", "mb2shelf_x": "c_wood", "b4round_x": "c_furn", "b4trophy_x": "c_wood", "b4desk_x": "c_wood", "b4chair_x": "c_furn", "b3read_x": "c_furn", "b3books_x": "c_wood", "wcover_x": "c_wood", "mbgreen_x": "c_shop", "mblounge_x": "c_furn", "mbdecor_x": "c_civil"};
 ALL_ITEMS.forEach(it=>{ const c=NEWCAT[it.id]?CATEGORIES.find(c=>c.id===NEWCAT[it.id]):CATEGORIES.find(c=>c.test(it.id)); it._cat=c?c.id:null; });
 const UNCAT = ALL_ITEMS.filter(i=>!i._cat).map(i=>i.id); if(UNCAT.length) console.warn("Uncategorised:",UNCAT);
 function catItems(c){ return ALL_ITEMS.filter(i=>i._cat===c.id); }
