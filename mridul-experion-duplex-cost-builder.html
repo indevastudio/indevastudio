@@ -537,8 +537,8 @@ const SECTIONS = [
     {note:"Wall materials & site expenses", items:[
       {id:"wallmat", room:"Both floors", name:"Materials for walls — cement, stone dust, etc.", unit:"lumpsum", qty:1, rate:50000, on:true, src:"Agreed rate",
        spec:"Civil materials for wall repairs, chasing / making good after electrical work, the kitchen wall opening and general wall preparation: cement, stone dust, sand, POP and allied consumables. Agreed lumpsum of ₹50,000 for both floors."},
-      {id:"siteexp", room:"Both floors", name:"Site expenses — site protection, casual labour, site cleaning, transportation & wastage", unit:"sq.ft.", qty:3453, rate:50, on:true, src:"Agreed rate",
-       spec:"Protection of the existing flooring, doors, windows and sanitaryware during work; casual / helper labour; regular site cleaning and final cleaning before handover; transportation of materials and factory-made items to site; and material wastage. 3,453 sq.ft. carpet area × ₹50/sq.ft."},
+      {id:"siteexp", room:"Both floors", name:"Site expenses — site protection, casual labour, site cleaning & wastage", unit:"sq.ft.", qty:3453, rate:50, on:true, src:"Agreed rate",
+       spec:"Protection of the existing flooring, doors, windows and sanitaryware during work; casual / helper labour; regular site cleaning and final cleaning before handover; and material wastage. 3,453 sq.ft. carpet area × ₹50/sq.ft."},
     ]},
     {note:"Paint (approx. 10,740 sq.ft. of walls + ceilings, measured room by room at about 9'6\" clear height, less openings)", items:[
       {id:"paint", room:"Both floors", name:"Paint — walls and ceilings", unit:"sq.ft.", qty:10740, rate:60, on:true, src:"Agreed rate",
@@ -898,7 +898,7 @@ const CATEGORIES = [
   {id:"c_serv", label:"Services & Appliances", test:id=>false,
    intro:"From the client brief: AC provision, speaker provision and the dishwasher provision in the kitchen. Appliances and equipment (ACs, air purifiers, geyser, RO, dishwasher, fans, projector and screen, CCTV) are procured by the client and are not part of this BOQ."},
   {id:"c_site", label:"Site Expenses", test:id=>id==="siteexp",
-   intro:"Site protection, casual labour, site cleaning, transportation and wastage at ₹50/sq.ft. of carpet area."},
+   intro:"Site protection, casual labour, site cleaning and wastage at ₹50/sq.ft. of carpet area."},
   {id:"c_fees", label:"Project Handling Fees", test:id=>id==="designexec",
    intro:"Project handling fees (design + execution) at ₹100/sq.ft. of carpet area."},
 ];
@@ -975,7 +975,7 @@ function panelOverview(){
       <b>Upper floor:</b> Living 6095 × 5000 (20'0" × 16'5") · Family room 3660 × 4480 (12'0" × 14'9") · 1525 mm wide passage · Puja 2240 × 1615 · Master Bedroom-2 3650 × 5380 + M. Dress-2 + M. Toilet-2 · Bedroom-4 4305 × 4385 + Dress + Toilet-4 + Balcony-4 · Bedroom-3 3960 × 3965 + Toilet-3 · Utility room, utility toilet · Balcony-3 6370 × 1800 · Utility balcony 5240 × 1345. Carpet area approx. 1,713 sq.ft. incl. toilets.<br>
       Rooms approx. 2,922 sq.ft. + toilets approx. 539 sq.ft. (6 bedroom toilets, 2 utility toilets, powder room) = <b>carpet area approx. 3,453 sq.ft.</b> (lower 1,740 + upper 1,713), balconies excluded (approx. 508 sq.ft.).</div></div>
     <div class="item"><div class="item-title">Scope covered</div><div class="item-spec" style="margin-bottom:0">
-      <b>Entire duplex:</b> POP false ceiling everywhere except the washrooms, with cove lighting (included in the total), electrical work, Philips cove and spot lighting, POP punning on walls (₹45/sq.ft.), Royale-grade paint (₹60/sq.ft.), wall materials (₹50,000 lumpsum), site expenses (₹50/sq.ft.: protection, casual labour, cleaning, transportation, wastage), all-new electrical (₹250/sq.ft.), blackout + sheer curtains, kitchen blind, a ₹10,00,000 loose furniture allowance; optional mosquito mesh.<br>
+      <b>Entire duplex:</b> POP false ceiling everywhere except the washrooms, with cove lighting (included in the total), electrical work, Philips cove and spot lighting, POP punning on walls (₹45/sq.ft.), Royale-grade paint (₹60/sq.ft.), wall materials (₹50,000 lumpsum), site expenses (₹50/sq.ft.: protection, casual labour, cleaning, wastage), all-new electrical (₹250/sq.ft.), blackout + sheer curtains, kitchen blind, a ₹10,00,000 loose furniture allowance; optional mosquito mesh.<br>
       <b>Lower floor — living & dining:</b> TV unit, sofa set, coffee table, feature wall, 6-seater dining, crockery unit, chandelier, shoe cabinet, powder-room mirror; optional entry feature wall.<br>
       <b>Kitchen & utility:</b> open kitchen (kitchen wall towards the living / dining broken, subject to structural check), L-shaped laminate modular kitchen with tall unit at ₹1,800/sq.ft., kitchen hardware as per selection, stone counter, sink, under-cabinet LED, plumbing fit-out; utility units and cloth dryers on both floors.<br>
       <b>Bedrooms (both floors):</b> laminate wardrobes at ₹1,400/sq.ft. (hardware extra, as per selection; acrylic ₹1,800 and PU ₹2,200 as options) in all dress rooms and Bedrooms 1 & 3, dressers in the master dress rooms, beds at ₹1,00,000 each, bedside tables at ₹15,000 per piece and bed-back walls in all six bedrooms; TV units in the Guest Bedroom (Bedroom-1, ₹1,20,000) and a light TV unit in Bedroom-2 (₹40,000); extra storage in Master Bedroom-1, designed as the parents' room; optional lounge seating and study desks.<br>
