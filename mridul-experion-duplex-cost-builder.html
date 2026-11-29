@@ -566,7 +566,6 @@ const SECTIONS = [
       {id:"iron_x", room:"Utility room", name:"Ironing zone \u2014 wall-mounted fold-down ironing board with storage", unit:"No.", qty:1, on:true, rate:12000, src:"Allowance \u00b7 to confirm", spec:"Fold-down ironing board in a wall cabinet with a hook for the iron and a shelf for linen, fixed in the utility room. The ceiling drying racks for clothes are already in Section C."},
       {id:"acprov_x", room:"13 indoor units, both floors", name:"AC provision \u2014 copper piping, insulation, drain line and dedicated power point", unit:"point", qty:13, on:true, rate:8500, src:"Market rate \u00b7 to confirm", spec:"Concealed copper piping (up to 15 ft per point), nitrile insulation, PVC drain line to the nearest outlet and a dedicated 16A / 20A point, done before the false ceiling. Count: living (lower) 2, dining 1, kitchen 1, 3 lower bedrooms, upper lounge 2, kitchenette / family 1, 3 upper bedrooms."},
       {id:"speaker_x", room:"Living rooms, lounge, dining", name:"Audio speaker provision \u2014 in-ceiling back boxes and speaker wiring", unit:"point", qty:10, on:true, rate:4500, src:"Market rate \u00b7 to confirm", spec:"Speaker cable runs to an AV point, back boxes in the false ceiling for in-ceiling speakers. Speakers and amplifier excluded (choose separately)."},
-      {id:"cctv_x", room:"Both floors + entrance", name:"CCTV surveillance \u2014 8 IP cameras, NVR, 2 TB storage, cabling and app setup", unit:"lumpsum", qty:1, on:true, rate:85000, src:"Market rate \u00b7 to confirm", spec:"8 IP cameras (Hikvision / CP Plus / Dahua) covering the main door, lift lobby, staircase, balconies and common areas, 8-channel NVR with 2 TB HDD, PoE switch, concealed CAT6 cabling and mobile app setup."},
       {id:"endwall_x", room:"Between the two end rooms (to confirm)", name:"Decorative wall treatment between both end rooms (10 ft \u00d7 9 ft)", unit:"sq.ft.", qty:90, on:true, selected:"Standard", src:"Allowance \u00b7 to confirm", options:PANEL},
     ]},
   ]
@@ -721,7 +720,7 @@ const SECTIONS = [
   hero:[],
   groups:[
     {note:"Living room (upper)", items:[
-      {id:"utv", room:"Living (upper)", name:"TV unit with storage — replaced by the projector wall", unit:"No.", qty:1, rate:120000, on:false, src:"Agreed rate", spec:TV_SPEC},
+      {id:"utv", room:"Living (upper)", name:"TV unit with storage — optional (projector procured by the client)", unit:"No.", qty:1, rate:120000, on:false, src:"Agreed rate", spec:TV_SPEC},
       {id:"usofa", room:"Lounge (upper)", name:"Deep 9-seater sectional sofa", unit:"set", qty:1, on:true, selected:"Standard", options:sofaOpts(9,"deep, comfortable 9-seater sectional for casual lounging, as per the client brief")},
       {id:"ucoffee", room:"Lounge (upper)", name:"Statement / funky coffee table centrepiece", unit:"No.", qty:1, rate:30000, on:true, src:"Agreed rate", spec:COFFEE_SPEC},
       {id:"uwall", room:"Living (upper)", name:"Feature wall behind sofa (14 ft × 9 ft)", unit:"sq.ft.", qty:126, on:false, selected:"Standard", src:"Optional", options:PANEL},
@@ -737,11 +736,6 @@ const SECTIONS = [
     ]},
     {note:"Pooja unit — in the upper floor living area, as per Vastu", items:[
             {id:"upuja", room:"Living (upper) — as per Vastu", name:"Pooja unit in the upper living area (approx. 4 ft wide × 7 ft high)", unit:"No.", qty:1, on:true, selected:"Standard", options:PUJA},
-    ]},
-    {note:"Client brief \u2014 Upper lounge: projector wall, 9-seater sectional", items:[
-      {id:"projwall_x", room:"Lounge (upper)", name:"Feature wall with integrated projector and concealed screen (16 ft \u00d7 9 ft) \u2014 replaces the TV unit", unit:"sq.ft.", qty:144, on:true, selected:"Premium", src:"As per brief", options:PANEL},
-      {id:"projscreen_x", room:"Lounge (upper)", name:"Motorised drop-down projector screen, 120\", concealed in the ceiling", unit:"No.", qty:1, on:true, rate:55000, src:"Market rate \u00b7 to confirm", spec:"Recessed motorised screen hidden in a false-ceiling slot, with remote."},
-      {id:"projprov_x", room:"Lounge (upper)", name:"Projector ceiling mount, HDMI and power provision", unit:"lumpsum", qty:1, on:true, rate:8000, src:"Market rate \u00b7 to confirm", spec:"Ceiling mount, concealed HDMI / power and conduit to the AV point."},
     ]},
     {note:"Client brief \u2014 Kitchenette / pantry (location to confirm on the upper floor)", items:[
       {id:"knpantry_x", room:"Kitchenette (upper)", name:"Compact pantry cabinets (base + wall, approx. 30 sq.ft.)", unit:"sq.ft.", qty:30, on:true, selected:"Standard", src:"Allowance \u00b7 to confirm", options:LOOSE},
@@ -903,13 +897,13 @@ const CATEGORIES = [
   {id:"c_shop", label:"Shopping Items", test:id=>/^(chand|ctrack|cfabric|kblind|mesh|sink|dryer|mirrors|pwmirror|shower|balbig|balsmall)$/.test(id),
    intro:"Bought-out items supplied and fixed by us: chandelier, curtains and tracks, kitchen blind, mosquito mesh, kitchen sink and mixer, cloth dryers, mirrors, glass shower partitions and balcony furniture."},
   {id:"c_serv", label:"Services & Appliances", test:id=>false,
-   intro:"From the client brief: AC provision, speaker provision, CCTV, the dishwasher provision in the kitchen and the projector screen and mounting in the upper lounge. Appliances (ACs, air purifiers, geyser, RO, dishwasher, fans, projector) are not part of this BOQ."},
+   intro:"From the client brief: AC provision, speaker provision and the dishwasher provision in the kitchen. Appliances and equipment (ACs, air purifiers, geyser, RO, dishwasher, fans, projector and screen, CCTV) are procured by the client and are not part of this BOQ."},
   {id:"c_site", label:"Site Expenses", test:id=>id==="siteexp",
    intro:"Site protection, casual labour, site cleaning, transportation and wastage at ₹50/sq.ft. of carpet area."},
   {id:"c_fees", label:"Project Handling Fees", test:id=>id==="designexec",
    intro:"Project handling fees (design + execution) at ₹100/sq.ft. of carpet area."},
 ];
-const NEWCAT = {"woodpolish": "c_civil", "linen_x": "c_wood", "iron_x": "c_hw", "acprov_x": "c_serv", "speaker_x": "c_serv", "cctv_x": "c_serv", "endwall_x": "c_wood", "maindoor_x": "c_wood", "extent_x": "c_civil", "understair_x": "c_wood", "foyerdemo_x": "c_civil", "liftwic_x": "c_wood", "liftshoe_x": "c_wood", "pwdoor_x": "c_wood", "lcarpet_x": "c_shop", "lchand_x": "c_shop", "lconcept_x": "c_wood", "island_x": "c_wood", "islandtop_x": "c_stone", "pantry_x": "c_wood", "appltower_x": "c_wood", "applgarage_x": "c_wood", "dwprov_x": "c_serv", "mb1btv_x": "c_wood", "mb1ctab_x": "c_furn", "mb1org_x": "c_hw", "mb1safe_x": "c_hw", "mb1vacc_x": "c_hw", "b1temple_x": "c_wood", "b1sofabed_x": "c_furn", "b2dress_x": "c_wood", "projwall_x": "c_wood", "projscreen_x": "c_serv", "projprov_x": "c_serv", "knpantry_x": "c_wood", "knstation_x": "c_wood", "kntop_x": "c_stone", "kntable_x": "c_furn", "mb2chest_x": "c_wood", "mb2org_x": "c_hw", "mb2safe_x": "c_hw", "mb2vacc_x": "c_hw", "mb2nook_x": "c_wood", "mb2shelf_x": "c_wood", "b4round_x": "c_furn", "b4trophy_x": "c_wood", "b4desk_x": "c_wood", "b4chair_x": "c_furn", "b3read_x": "c_furn", "b3books_x": "c_wood", "wcover_x": "c_wood", "mbgreen_x": "c_shop", "mblounge_x": "c_furn", "mbdecor_x": "c_civil"};
+const NEWCAT = {"woodpolish": "c_civil", "linen_x": "c_wood", "iron_x": "c_hw", "acprov_x": "c_serv", "speaker_x": "c_serv", "endwall_x": "c_wood", "maindoor_x": "c_wood", "extent_x": "c_civil", "understair_x": "c_wood", "foyerdemo_x": "c_civil", "liftwic_x": "c_wood", "liftshoe_x": "c_wood", "pwdoor_x": "c_wood", "lcarpet_x": "c_shop", "lchand_x": "c_shop", "lconcept_x": "c_wood", "island_x": "c_wood", "islandtop_x": "c_stone", "pantry_x": "c_wood", "appltower_x": "c_wood", "applgarage_x": "c_wood", "dwprov_x": "c_serv", "mb1btv_x": "c_wood", "mb1ctab_x": "c_furn", "mb1org_x": "c_hw", "mb1safe_x": "c_hw", "mb1vacc_x": "c_hw", "b1temple_x": "c_wood", "b1sofabed_x": "c_furn", "b2dress_x": "c_wood", "projwall_x": "c_wood", "projscreen_x": "c_serv", "projprov_x": "c_serv", "knpantry_x": "c_wood", "knstation_x": "c_wood", "kntop_x": "c_stone", "kntable_x": "c_furn", "mb2chest_x": "c_wood", "mb2org_x": "c_hw", "mb2safe_x": "c_hw", "mb2vacc_x": "c_hw", "mb2nook_x": "c_wood", "mb2shelf_x": "c_wood", "b4round_x": "c_furn", "b4trophy_x": "c_wood", "b4desk_x": "c_wood", "b4chair_x": "c_furn", "b3read_x": "c_furn", "b3books_x": "c_wood", "wcover_x": "c_wood", "mbgreen_x": "c_shop", "mblounge_x": "c_furn", "mbdecor_x": "c_civil"};
 ALL_ITEMS.forEach(it=>{ const c=NEWCAT[it.id]?CATEGORIES.find(c=>c.id===NEWCAT[it.id]):CATEGORIES.find(c=>c.test(it.id)); it._cat=c?c.id:null; });
 const UNCAT = ALL_ITEMS.filter(i=>!i._cat).map(i=>i.id); if(UNCAT.length) console.warn("Uncategorised:",UNCAT);
 function catItems(c){ return ALL_ITEMS.filter(i=>i._cat===c.id); }
