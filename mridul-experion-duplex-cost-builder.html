@@ -439,7 +439,7 @@ const KBED = {
 function bedroomSet(p, room, o){
   // o: {wardLabel, wardQty, wardRoom, bed:"K"|"Q", wallLabel, wallQty, lounge:bool, dresser:bool, desk:bool}
   const a=[];
-  a.push({id:p+"ward", room:o.wardRoom||room, name:o.wardLabel+" — PU finish", unit:"sq.ft.", qty:o.wardQty, rate:2200, on:true, src:"Agreed rate", spec:WARD_SPEC});
+  a.push({id:p+"ward", room:o.wardRoom||room, name:o.wardLabel+" — hardware extra", unit:"sq.ft.", qty:o.wardQty, on:true, selected:"PU", src:"Agreed rate", options:WFIN});
   if(o.dresser) a.push({id:p+"dresser", room:o.wardRoom||room, name:"Dresser with mirror", unit:"No.", qty:1, on:true, selected:"Standard", options:DRESSER});
   a.push({id:p+"bed", room:room, name:o.bed==="K"?"Bed — King, upholstered with storage":"Bed — Queen, upholstered with storage", unit:"No.", qty:1, rate:100000, on:true, src:"Agreed rate", spec:(o.bed==="K"?"King size":"Queen size")+BED_SPEC});
   a.push({id:p+"side", room:room, name:"Bedside tables", unit:"No.", qty:2, rate:15000, on:true, src:"Agreed rate", spec:SIDE_SPEC});
@@ -451,6 +451,12 @@ function bedroomSet(p, room, o){
   return a;
 }
 const WARD_SPEC = STD.carcass+" Shutters: 18mm HDHMR in 2K PU paint (ICA / Sirca), matt or gloss, in the shade of your choice. SS oval wardrobe tube and internal shelves. Agreed rate ₹2,200/sq.ft. of front area for carcass + PU-finish shutters; wardrobe hardware (hinges, drawer channels, locks, handles, pull-outs) is extra, as per your selection.";
+const HW_NOTE = " Hardware extra: hinges, channels, wardrobe tubes, lifts, locks and handles are charged separately, as per the client's selection.";
+const WFIN = {
+  Laminate:{rate:1400, spec:STD.carcass+" Shutters: 18mm HDHMR with 1mm laminate (Merino / Greenlam), both faces balanced. Laminate woodwork at ₹1,400/sq.ft."+HW_NOTE},
+  Acrylic:{rate:1800, spec:STD.carcass+" Shutters: 18mm HDHMR with 1.2mm acrylic (Rehau / Merino Luxe) front, laminate back, ABS edge. Acrylic-finish woodwork at ₹1,800/sq.ft."+HW_NOTE},
+  PU:{rate:2200, spec:STD.carcass+" Shutters: 18mm HDHMR in 2K PU paint (ICA / Sirca), matt or gloss, in the shade of your choice. PU-finish woodwork at ₹2,200/sq.ft."+HW_NOTE}
+};
 const BED_SPEC = " upholstered bed, frame in 19mm BWP ply (Century / Greenply), hydraulic lift-up storage (Ebco / Hettich gas lift), upholstered headboard with 40-density foam, fabric from the standard range. Mattress excluded. Agreed rate ₹1,00,000 per bed.";
 const SIDE_SPEC = "Bedside table, approx. 18\"W × 16\"D, 18mm HDHMR in laminate / PU finish, 1 drawer on "+STD.channels+". Agreed rate ₹15,000 per piece; 2 pieces per bedroom.";
 const TV_SPEC = "TV unit with storage: TV back panel, wall-hung console with drawers and open / closed storage, 18mm HDHMR carcass, 1mm laminate / acrylic finish, Hettich hardware, Philips LED accent. Agreed rate ₹1,20,000 per unit.";
@@ -498,11 +504,13 @@ const SECTIONS = [
   intro:"Work that runs through both floors. Carpet area approx. 3,453 sq.ft., measured room by room from the Experion plans (rooms + toilets, balconies excluded): lower floor approx. 1,740 sq.ft., upper floor approx. 1,713 sq.ft. Electrical work and the project handling fees are charged on this carpet area; ceilings, paint and lighting are measured on the rooms alone (approx. 2,922 sq.ft.). <b>Flooring, sanitaryware, doors and windows stay as they are</b> and are not part of this BOQ. <b>False ceiling is included in the total but optional</b>: switch it off room by room if not wanted.",
   hero:[],
   groups:[
-    {note:"False ceiling — approx. 2,830 sq.ft. in all rooms, with cove / pelmet detail for concealed LED. Included in the total; optional for the client, so any room can be switched off.", items:
-      [["Living (lower) 20'0\" × 16'1\"", 322], ["Dining 12'0\" × 8'8\"", 104], ["Entry lobby + bedroom lobby", 120], ["Master Bedroom-1 12'0\" × 17'8\"", 212], ["M. Dress-1 8'2\" × 7'11\"", 65], ["Bedroom-2 14'2\" × 14'5\"", 204], ["Dress (Bedroom-2) 6'1\" × 8'0\"", 49], ["Bedroom-1 13'0\" × 13'0\"", 169], ["Puja (lower) 7'4\" × 5'4\"", 39], ["Living (upper) 20'0\" × 16'5\"", 328], ["Family room 12'0\" × 14'9\"", 177], ["Passage (1525 mm wide) + landing", 170], ["Master Bedroom-2 12'0\" × 17'8\"", 212], ["M. Dress-2 8'2\" × 7'11\"", 65], ["Bedroom-4 14'2\" × 14'5\"", 204], ["Dress (Bedroom-4) 6'1\" × 8'0\"", 49], ["Bedroom-3 13'0\" × 13'0\"", 169], ["Puja (upper) 7'4\" × 5'4\"", 39]].map(([room,q],i)=>({id:"ceil"+i, room:room, name:"False Ceiling", unit:"sq.ft.", qty:q, on:true, src:"Optional", selected:"Gypsum", options:CEIL})).concat([
-      {id:"ceilk", room:"Kitchen (lower floor)", name:"False Ceiling — moisture-resistant", unit:"sq.ft.", qty:133, rate:150, on:true, src:"Optional",
-       spec:"Saint-Gobain Gyproc moisture-resistant board on GI framing for the kitchen (12'0\" × 11'1\"), with access panel. As the kitchen opens to the dining, the ceiling runs through as one design. Rate as per Indéva master BOQ."}
+    {note:"POP false ceiling in the entire area except the washrooms — approx. 2,922 sq.ft. (all rooms, lobbies, passage, kitchen and both utility rooms), with cove / pelmet detail for concealed LED. Any room can be switched off.", items:
+      [["Living (lower) 20'0\" × 16'1\"", 322], ["Dining 12'0\" × 8'8\"", 104], ["Entry lobby + bedroom lobby", 120], ["Master Bedroom-1 12'0\" × 17'8\"", 212], ["M. Dress-1 8'2\" × 7'11\"", 65], ["Bedroom-2 14'2\" × 14'5\"", 204], ["Dress (Bedroom-2) 6'1\" × 8'0\"", 49], ["Bedroom-1 13'0\" × 13'0\"", 169], ["Puja (lower) 7'4\" × 5'4\"", 39], ["Living (upper) 20'0\" × 16'5\"", 328], ["Family room 12'0\" × 14'9\"", 177], ["Passage (1525 mm wide) + landing", 170], ["Master Bedroom-2 12'0\" × 17'8\"", 212], ["M. Dress-2 8'2\" × 7'11\"", 65], ["Bedroom-4 14'2\" × 14'5\"", 204], ["Dress (Bedroom-4) 6'1\" × 8'0\"", 49], ["Bedroom-3 13'0\" × 13'0\"", 169], ["Puja (upper) 7'4\" × 5'4\"", 39], ["Utility room (lower) 6'9\" × 6'9\"", 46], ["Utility room (upper) 6'9\" × 6'9\"", 46]].map(([room,q],i)=>({id:"ceil"+i, room:room, name:"False Ceiling", unit:"sq.ft.", qty:q, on:true, src:"POP · as per client", selected:"POP", options:CEIL})).concat([
+      {id:"ceilk", room:"Kitchen (lower floor) 12'0\" × 11'1\"", name:"False Ceiling", unit:"sq.ft.", qty:133, on:true, src:"POP · as per client", selected:"POP", options:CEIL}
     ])},
+    {note:"POP cove along the boundary of every false-ceiling area — 982 rft at ₹130/rft (room perimeters; lobby and passage estimated). Washrooms excluded.", items:
+      [["Living (lower) 20'0\" × 16'1\"", 72], ["Dining 12'0\" × 8'8\"", 41], ["Entry lobby + bedroom lobby (estimated)", 58], ["Master Bedroom-1 12'0\" × 17'8\"", 59], ["M. Dress-1 8'2\" × 7'11\"", 32], ["Bedroom-2 14'2\" × 14'5\"", 57], ["Dress (Bedroom-2) 6'1\" × 8'0\"", 28], ["Bedroom-1 13'0\" × 13'0\"", 52], ["Puja (lower) 7'4\" × 5'4\"", 25], ["Kitchen (lower floor) 12'0\" × 11'1\"", 46], ["Utility room (lower) 6'9\" × 6'9\"", 27], ["Living (upper) 20'0\" × 16'5\"", 73], ["Family room 12'0\" × 14'9\"", 54], ["Passage (1525 mm wide) + landing (estimated)", 78], ["Master Bedroom-2 12'0\" × 17'8\"", 59], ["M. Dress-2 8'2\" × 7'11\"", 32], ["Bedroom-4 14'2\" × 14'5\"", 57], ["Dress (Bedroom-4) 6'1\" × 8'0\"", 28], ["Bedroom-3 13'0\" × 13'0\"", 52], ["Puja (upper) 7'4\" × 5'4\"", 25], ["Utility room (upper) 6'9\" × 6'9\"", 27]].map(([room,q],i)=>({id:"covep"+i, room:room, name:"False ceiling cove — boundary running feet", unit:"rft", qty:q, rate:130, on:true, src:"Agreed rate", spec:"POP cove / pelmet profile along the full boundary of the room's false ceiling, to hold the concealed LED strip. Measured on the room perimeter in running feet. Agreed rate ₹130/rft. The LED strip itself is a separate line under Electrical & Lighting."}))
+    },
     {note:"Electrical — modifications to the builder's wiring", items:[
       {id:"elec", room:"Both floors incl. toilets", name:"Electrical work — new and relocated points", unit:"sq.ft.", qty:3453, on:true, selected:"All new points", src:"Agreed rate",
        options:{
@@ -545,6 +553,18 @@ const SECTIONS = [
       {id:"mesh", room:"Balcony doors", name:"Mosquito mesh — pleated, for balcony doors", unit:"sq.ft.", qty:300, rate:450, on:false, src:"Optional · market rate",
        spec:"Pleated polyester mesh in powder-coated aluminium frame for the balcony doors on both floors (Balconies 1–4 and the utility balconies), approx. 300 sq.ft. Check society rules on fixing to the façade first."},
     ]},
+    {note:"Loose furniture — additional allowance for both floors, over and above the beds, bedside tables, sofas, coffee tables and dining table listed room by room.", items:[
+      {id:"lfurnallow", room:"Both floors", name:"Loose furniture allowance — additional furniture, accent chairs, consoles, rugs and décor as selected by the client", unit:"lumpsum", qty:1, rate:1000000, on:true, src:"Allowance",
+       spec:"Allowance of ₹10,00,000 for loose furniture and décor chosen with the client from the Indé furniture catalogue and partner brands. Final pieces, quantities and finishes are confirmed at selection; the amount is adjusted to actuals."},
+    ]},
+    {note:"Client brief (Nov 2026) \u2014 general requirements for the whole home", items:[
+      {id:"linen_x", room:"Upper passage / loft", name:"Linen & quilt storage \u2014 seasonal bedding (6 ft \u00d7 8 ft)", unit:"sq.ft.", qty:48, on:true, selected:"Standard", src:"Allowance \u00b7 to confirm", options:LOOSE},
+      {id:"iron_x", room:"Utility room", name:"Ironing zone \u2014 wall-mounted fold-down ironing board with storage", unit:"No.", qty:1, on:true, rate:12000, src:"Allowance \u00b7 to confirm", spec:"Fold-down ironing board in a wall cabinet with a hook for the iron and a shelf for linen, fixed in the utility room. The ceiling drying racks for clothes are already in Section C."},
+      {id:"acprov_x", room:"13 indoor units, both floors", name:"AC provision \u2014 copper piping, insulation, drain line and dedicated power point", unit:"point", qty:13, on:true, rate:8500, src:"Market rate \u00b7 to confirm", spec:"Concealed copper piping (up to 15 ft per point), nitrile insulation, PVC drain line to the nearest outlet and a dedicated 16A / 20A point, done before the false ceiling. Count: living (lower) 2, dining 1, kitchen 1, 3 lower bedrooms, upper lounge 2, kitchenette / family 1, 3 upper bedrooms."},
+      {id:"speaker_x", room:"Living rooms, lounge, dining", name:"Audio speaker provision \u2014 in-ceiling back boxes and speaker wiring", unit:"point", qty:10, on:true, rate:4500, src:"Market rate \u00b7 to confirm", spec:"Speaker cable runs to an AV point, back boxes in the false ceiling for in-ceiling speakers. Speakers and amplifier excluded (choose separately)."},
+      {id:"cctv_x", room:"Both floors + entrance", name:"CCTV surveillance \u2014 8 IP cameras, NVR, 2 TB storage, cabling and app setup", unit:"lumpsum", qty:1, on:true, rate:85000, src:"Market rate \u00b7 to confirm", spec:"8 IP cameras (Hikvision / CP Plus / Dahua) covering the main door, lift lobby, staircase, balconies and common areas, 8-channel NVR with 2 TB HDD, PoE switch, concealed CAT6 cabling and mobile app setup."},
+      {id:"endwall_x", room:"Between the two end rooms (to confirm)", name:"Decorative wall treatment between both end rooms (10 ft \u00d7 9 ft)", unit:"sq.ft.", qty:90, on:true, selected:"Standard", src:"Allowance \u00b7 to confirm", options:PANEL},
+    ]},
   ]
 },
 {
@@ -554,7 +574,7 @@ const SECTIONS = [
   groups:[
     {note:"Living room", items:[
       {id:"ltv", room:"Living (lower)", name:"TV unit with storage", unit:"No.", qty:1, rate:120000, on:true, src:"Agreed rate", spec:TV_SPEC},
-      {id:"lsofa", room:"Living (lower)", name:"Sofa for 7 (3-seater + 4 armchairs)", unit:"set", qty:1, on:true, selected:"Standard", options:sofaOpts(7,"3-seater sofa + 4 armchairs, as on the plan")},
+      {id:"lsofa", room:"Living (lower)", name:"Sofa for 9 (7-seater + 2 armchairs)", unit:"set", qty:1, on:true, selected:"Standard", options:sofaOpts(9,"7-seater sofa + 2 armchairs, as per the client brief")},
       {id:"lcoffee", room:"Living (lower)", name:"Coffee table", unit:"No.", qty:1, rate:30000, on:true, src:"Agreed rate", spec:COFFEE_SPEC},
       {id:"lwall", room:"Living (lower)", name:"Feature wall behind sofa (14 ft × 9 ft)", unit:"sq.ft.", qty:126, on:true, selected:"Standard", options:PANEL},
     ]},
@@ -569,12 +589,30 @@ const SECTIONS = [
        spec:"Decorative chandelier with ceiling reinforcement. Allowance; final as per your selection."},
     ]},
     {note:"Entry lobby & powder room", items:[
-      {id:"shoe", room:"Entry lobby", name:"Shoe cabinet with seat (4 ft × 4 ft)", unit:"sq.ft.", qty:16, on:true, selected:"Standard", options:SHOE},
-      {id:"foyerwall", room:"Entry lobby", name:"Entry feature wall with mirror (4 ft × 8 ft)", unit:"sq.ft.", qty:32, on:false, selected:"Standard", src:"Optional", options:PANEL},
+      {id:"shoe", room:"Entry lobby", name:"Shoe cabinet with seat (4 ft × 4 ft) — moved to the lift lobby", unit:"sq.ft.", qty:16, on:false, selected:"Standard", options:SHOE},
+      {id:"foyerwall", room:"Foyer — wall opposite the entry", name:"Foyer feature wall with mirror (4 ft × 8 ft)", unit:"sq.ft.", qty:32, on:true, selected:"Standard", src:"Optional", options:PANEL},
       {id:"pwmirror", room:"Powder room", name:"Mirror", unit:"No.", qty:1, rate:15000, on:true, src:"Agreed rate",
        spec:"5mm Saint-Gobain mirror with bevelled edge, framed, approx. 2 ft × 3 ft. Agreed rate ₹15,000. The existing WC and basin stay as they are."},
     ]},
 
+    {note:"Client brief \u2014 Entry & foyer", items:[
+      {id:"maindoor_x", room:"Main entrance", name:"Beautification of the existing main door \u2014 veneer / laminate skin, mouldings, premium handle", unit:"lumpsum", qty:1, on:true, rate:45000, src:"Allowance \u00b7 to confirm", spec:"New skin on the existing door in veneer or laminate with mouldings / grooves, polish, premium pull handle and door accessories. Digital lock excluded."},
+      {id:"extent_x", room:"Exterior entrance", name:"Exterior entrance enhancement \u2014 wall cladding, name plate and lighting", unit:"lumpsum", qty:1, on:true, rate:60000, src:"Allowance \u00b7 to confirm", spec:"Stone / tile or textured-paint cladding beside the entrance, backlit name plate and wall lights. Final as per design."},
+      {id:"understair_x", room:"Under the staircase", name:"Under-staircase zone \u2014 storage / display unit (approx. 30 sq.ft.)", unit:"sq.ft.", qty:30, on:true, selected:"Standard", src:"Allowance \u00b7 to confirm", options:LOOSE},
+      {id:"foyerdemo_x", room:"Foyer wall opposite the entry", name:"Option: removal of the foyer wall opposite the entry door, plaster and finishing", unit:"lumpsum", qty:1, on:false, rate:8500, src:"Client to decide \u00b7 structural check", spec:"Dismantling the wall opposite the entry (approx. 8 ft \u00d7 10 ft), plaster and edge finishing, debris removal. Choose this or the feature wall treatment below."},
+    ]},
+    {note:"Client brief \u2014 Lift shaft transition zone", items:[
+      {id:"liftwic_x", room:"Lift lobby", name:"Integrated walk-in closet (6 ft \u00d7 9 ft) \u2014 hardware extra", unit:"sq.ft.", qty:54, on:true, selected:"Laminate", src:"Agreed rate", options:WFIN},
+      {id:"liftshoe_x", room:"Lift lobby", name:"Custom shoe rack system (4 ft \u00d7 7 ft) \u2014 replaces the entry-lobby shoe cabinet", unit:"sq.ft.", qty:28, on:true, selected:"Standard", src:"Allowance \u00b7 to confirm", options:SHOE},
+    ]},
+    {note:"Client brief \u2014 Powder washroom", items:[
+      {id:"pwdoor_x", room:"Powder room", name:"Door replacement \u2014 new flush door with laminate / veneer, frame and hardware", unit:"No.", qty:1, on:true, rate:28000, src:"Allowance \u00b7 to confirm", spec:"New 35mm flush door with laminate or veneer finish both sides, frame repair / new frame, SS hinges, lock and handle."},
+    ]},
+    {note:"Client brief \u2014 Main drawing room (9-seater: 7 + 2)", items:[
+      {id:"lcarpet_x", room:"Living (lower)", name:"Accent carpet (approx. 8 ft \u00d7 10 ft)", unit:"No.", qty:1, on:true, rate:45000, src:"Allowance \u00b7 to confirm", spec:"Hand-tufted wool / viscose accent carpet. Allowance; final as per selection."},
+      {id:"lchand_x", room:"Living (lower)", name:"Central feature chandelier", unit:"No.", qty:1, on:true, rate:75000, src:"Allowance \u00b7 to confirm", spec:"Statement chandelier at the centre of the drawing room. Allowance; final as per selection."},
+      {id:"lconcept_x", room:"Living (lower)", name:"Concept wall opposite the feature wall (14 ft \u00d7 9 ft)", unit:"sq.ft.", qty:126, on:true, selected:"Standard", src:"Allowance \u00b7 to confirm", options:PANEL},
+    ]},
   ]
 },
 {
@@ -641,6 +679,14 @@ const SECTIONS = [
       {id:"dryer", room:"Utility balconies", name:"Ceiling clothes-drying system", unit:"No.", qty:2, rate:4500, on:true, src:"Market rate · to confirm",
        spec:"Ceiling-mounted pulley cloth dryer, 6 SS rods, 6 ft, one in each utility balcony (17'2\" × 4'5\")."},
     ]},
+    {note:"Client brief \u2014 full kitchen redesign: island, pantry, appliances and utilities", items:[
+      {id:"island_x", room:"Kitchen", name:"Kitchen island with integrated storage (approx. 6 ft \u00d7 3 ft)", unit:"sq.ft.", qty:40, on:true, rate:1800, src:"Agreed kitchen rate", spec:"Island with drawers and shutters on both sides, laminate finish at the agreed kitchen rate of \u20b91,800/sq.ft. Hardware as per selection."},
+      {id:"islandtop_x", room:"Kitchen", name:"Island countertop \u2014 quartz / granite with edge moulding", unit:"sq.ft.", qty:20, on:true, rate:250, src:"Agreed rate", spec:"Quartz / granite top for the island with waterfall or moulded edge."},
+      {id:"pantry_x", room:"Kitchen", name:"Dedicated pantry unit \u2014 tall, floor to ceiling (4 ft \u00d7 7 ft)", unit:"sq.ft.", qty:28, on:true, rate:1800, src:"Agreed kitchen rate", spec:"Tall pantry with adjustable shelves; a Hettich larder pull-out can be added from the hardware list."},
+      {id:"appltower_x", room:"Kitchen", name:"Built-in appliance tower \u2014 microwave, wall oven and refrigerator housing (8 ft \u00d7 7 ft)", unit:"sq.ft.", qty:56, on:true, rate:1800, src:"Agreed kitchen rate", spec:"Tall units built around a double-door refrigerator, with a microwave and wall oven at eye level and storage above. Ventilation gaps as per the appliance manuals."},
+      {id:"applgarage_x", room:"Kitchen", name:"Small-appliance garage \u2014 counter-level unit for food processor and air fryer (4 ft)", unit:"sq.ft.", qty:12, on:true, rate:1800, src:"Agreed kitchen rate", spec:"Counter-level unit with a lift-up or roller shutter and power points inside."},
+      {id:"dwprov_x", room:"Kitchen", name:"Dishwasher provision next to the sink \u2014 inlet, drain and power point", unit:"lumpsum", qty:1, on:true, rate:6500, src:"Market rate \u00b7 to confirm", spec:"Water inlet with valve, drain connection and dedicated power point in a 600 mm bay next to the sink."},
+    ]},
   ]
 },
 {
@@ -652,11 +698,25 @@ const SECTIONS = [
     {note:"Master Bedroom-1 — extra storage for the parents", items:[
       {id:"mb1store", room:"Master Bedroom-1", name:"Additional storage unit in the bedroom (8 ft × 9 ft) — laminate", unit:"sq.ft.", qty:72, rate:1600, on:true, src:"Agreed rate",
        spec:"Floor-to-ceiling storage unit on the wall freed up by not having a TV in this room: closed shutters with internal shelves, 2 drawer stacks at a comfortable height for the parents, and a loft above. "+STD.carcass+" Shutters: 18mm HDHMR with 1mm laminate (Merino / Greenlam). Agreed rate ₹1,600/sq.ft.; hardware as per selection."},
-      {id:"mb1chest", room:"Master Bedroom-1", name:"Chest of drawers (4 ft) — laminate", unit:"No.", qty:1, rate:30000, on:false, src:"Optional · allowance",
+      {id:"mb1chest", room:"Master Bedroom-1", name:"Daily-use storage — chest of drawers (4 ft), laminate", unit:"No.", qty:1, rate:30000, on:true, src:"Optional · allowance",
        spec:"4 ft chest of 4 drawers on soft-close channels, 18mm HDHMR with 1mm laminate, for everyday clothes and medicines within easy reach. Allowance."},
     ]},
     {note:"Bedroom-2 + Dress (opposite Master Bedroom-1)", items: bedroomSet("b2","Bedroom-2",{tv:true, wardRoom:"Dress (Bedroom-2)", wardLabel:"Walk-in wardrobe — L-shape (6 ft + 6 ft × 9 ft high)", wardQty:108, bed:"K", wallLabel:"12 ft × 9 ft", wallQty:108, lounge:"Lounge chairs (pair) + side table"})},
     {note:"Bedroom-1 (Guest Bedroom)", items: bedroomSet("b1","Bedroom-1 (Guest Bedroom)",{tv:true, wardLabel:"Wardrobe (7 ft wide × 9 ft high)", wardQty:63, bed:"Q", wallLabel:"10 ft × 9 ft", wallQty:90, desk:true})},
+    {note:"Client brief \u2014 Master Bedroom-1: TV, wardrobe organisers, safe, vanity storage", items:[
+      {id:"mb1btv_x", room:"Master Bedroom-1", name:"Custom TV entertainment unit", unit:"No.", qty:1, on:true, rate:120000, src:"Agreed rate", spec:"TV unit with storage: TV back panel, wall-hung console with drawers and open / closed storage, 18mm HDHMR, laminate / acrylic finish, Hettich hardware. Agreed rate \u20b91,20,000 per unit."},
+      {id:"mb1ctab_x", room:"Master Bedroom-1", name:"Small coffee table for the 2-seater (if it fits)", unit:"No.", qty:1, on:true, rate:15000, src:"Allowance \u00b7 to confirm", spec:"Compact round coffee table. Allowance."},
+      {id:"mb1org_x", room:"M. Dress-1", name:"Wardrobe accessories \u2014 tie, belt and jewellery organisers, trouser pull-out, valet rail", unit:"set", qty:1, on:true, rate:35000, src:"Allowance \u00b7 to confirm", spec:"Hettich / H\u00e4fele wardrobe accessories. Allowance; final as per selection."},
+      {id:"mb1safe_x", room:"M. Dress-1", name:"Concealed electronic safe built into the wardrobe", unit:"No.", qty:1, on:true, rate:28000, src:"Allowance \u00b7 to confirm", spec:"Digital safe (Godrej / Yale), approx. 30 L, concealed behind a wardrobe shutter or in a drawer."},
+      {id:"mb1vacc_x", room:"M. Dress-1", name:"Dressing vanity storage \u2014 bangle rods, velvet jewellery trays, handbag display shelves", unit:"set", qty:1, on:true, rate:25000, src:"Allowance \u00b7 to confirm", spec:"Bangle rods, velvet-lined jewellery trays and lit handbag shelves added to the dresser. Allowance."},
+    ]},
+    {note:"Client brief \u2014 Bedroom-1 (entry-left): temple and sofa-cum-bed", items:[
+      {id:"b1temple_x", room:"Bedroom-1 (entry-left)", name:"Dedicated temple unit", unit:"No.", qty:1, on:true, selected:"Standard", src:"Allowance \u00b7 to confirm", options:PUJA},
+      {id:"b1sofabed_x", room:"Bedroom-1 (entry-left)", name:"Multifunctional sofa-cum-bed \u2014 replaces the queen bed", unit:"No.", qty:1, on:true, rate:65000, src:"Allowance \u00b7 to confirm", spec:"3-seater sofa that opens into a bed, with storage. Allowance."},
+    ]},
+    {note:"Client brief \u2014 Bedroom-2 (backside): dressing table", items:[
+      {id:"b2dress_x", room:"Bedroom-2", name:"Streamlined dressing table with mirror", unit:"No.", qty:1, on:true, selected:"Standard", src:"Allowance \u00b7 to confirm", options:DRESSER},
+    ]},
   ]
 },
 {
@@ -665,9 +725,9 @@ const SECTIONS = [
   hero:[],
   groups:[
     {note:"Living room (upper)", items:[
-      {id:"utv", room:"Living (upper)", name:"TV unit with storage", unit:"No.", qty:1, rate:120000, on:true, src:"Agreed rate", spec:TV_SPEC},
-      {id:"usofa", room:"Living (upper)", name:"Sofa for 7 (3-seater + 4 chairs)", unit:"set", qty:1, on:true, selected:"Standard", options:sofaOpts(7,"3-seater sofa + 4 chairs, as on the plan")},
-      {id:"ucoffee", room:"Living (upper)", name:"Coffee table", unit:"No.", qty:1, rate:30000, on:true, src:"Agreed rate", spec:COFFEE_SPEC},
+      {id:"utv", room:"Living (upper)", name:"TV unit with storage — replaced by the projector wall", unit:"No.", qty:1, rate:120000, on:false, src:"Agreed rate", spec:TV_SPEC},
+      {id:"usofa", room:"Lounge (upper)", name:"Deep 9-seater sectional sofa", unit:"set", qty:1, on:true, selected:"Standard", options:sofaOpts(9,"deep, comfortable 9-seater sectional for casual lounging, as per the client brief")},
+      {id:"ucoffee", room:"Lounge (upper)", name:"Statement / funky coffee table centrepiece", unit:"No.", qty:1, rate:30000, on:true, src:"Agreed rate", spec:COFFEE_SPEC},
       {id:"uwall", room:"Living (upper)", name:"Feature wall behind sofa (14 ft × 9 ft)", unit:"sq.ft.", qty:126, on:false, selected:"Standard", src:"Optional", options:PANEL},
     ]},
     {note:"Family room", items:[
@@ -682,6 +742,17 @@ const SECTIONS = [
     {note:"Pooja unit — in the upper floor living area, as per Vastu", items:[
             {id:"upuja", room:"Living (upper) — as per Vastu", name:"Pooja unit in the upper living area (approx. 4 ft wide × 7 ft high)", unit:"No.", qty:1, on:true, selected:"Standard", options:PUJA},
     ]},
+    {note:"Client brief \u2014 Upper lounge: projector wall, 9-seater sectional", items:[
+      {id:"projwall_x", room:"Lounge (upper)", name:"Feature wall with integrated projector and concealed screen (16 ft \u00d7 9 ft) \u2014 replaces the TV unit", unit:"sq.ft.", qty:144, on:true, selected:"Premium", src:"As per brief", options:PANEL},
+      {id:"projscreen_x", room:"Lounge (upper)", name:"Motorised drop-down projector screen, 120\", concealed in the ceiling", unit:"No.", qty:1, on:true, rate:55000, src:"Market rate \u00b7 to confirm", spec:"Recessed motorised screen hidden in a false-ceiling slot, with remote."},
+      {id:"projprov_x", room:"Lounge (upper)", name:"Projector ceiling mount, HDMI and power provision", unit:"lumpsum", qty:1, on:true, rate:8000, src:"Market rate \u00b7 to confirm", spec:"Ceiling mount, concealed HDMI / power and conduit to the AV point."},
+    ]},
+    {note:"Client brief \u2014 Kitchenette / pantry (location to confirm on the upper floor)", items:[
+      {id:"knpantry_x", room:"Kitchenette (upper)", name:"Compact pantry cabinets (base + wall, approx. 30 sq.ft.)", unit:"sq.ft.", qty:30, on:true, selected:"Standard", src:"Allowance \u00b7 to confirm", options:LOOSE},
+      {id:"knstation_x", room:"Kitchenette (upper)", name:"Appliance station \u2014 mini fridge, coffee machine and induction (4 ft)", unit:"sq.ft.", qty:20, on:true, selected:"Standard", src:"Allowance \u00b7 to confirm", options:LOOSE},
+      {id:"kntop_x", room:"Kitchenette (upper)", name:"Counter top for the appliance station \u2014 quartz", unit:"sq.ft.", qty:8, on:true, rate:250, src:"Agreed rate", spec:"Quartz top with cut-out for the induction."},
+      {id:"kntable_x", room:"Kitchenette (upper)", name:"4-seater round dining / breakfast table", unit:"set", qty:1, on:true, rate:45000, src:"Allowance \u00b7 to confirm", spec:"Round table with 4 chairs. Allowance."},
+    ]},
   ]
 },
 {
@@ -692,6 +763,27 @@ const SECTIONS = [
     {note:"Master Bedroom-2 + M. Dress-2", items: bedroomSet("mb2","Master Bedroom-2",{wardRoom:"M. Dress-2", wardLabel:"Walk-in wardrobe — L-shape (8 ft + 6 ft × 9 ft high)", wardQty:126, bed:"K", wallLabel:"12 ft × 9 ft", wallQty:108, dresser:true, lounge:"2-seater lounge sofa (as on the plan)"})},
     {note:"Bedroom-4 + Dress", items: bedroomSet("b4","Bedroom-4",{wardRoom:"Dress (Bedroom-4)", wardLabel:"Walk-in wardrobe — L-shape (6 ft + 6 ft × 9 ft high)", wardQty:108, bed:"K", wallLabel:"12 ft × 9 ft", wallQty:108, lounge:"Lounge chairs (pair) + side table"})},
     {note:"Bedroom-3", items: bedroomSet("b3","Bedroom-3",{wardLabel:"Wardrobe (7 ft wide × 9 ft high)", wardQty:63, bed:"Q", wallLabel:"10 ft × 9 ft", wallQty:90, desk:true})},
+    {note:"Client brief \u2014 Master Bedroom-2 (different theme): storage, organisers, safe, window nook", items:[
+      {id:"mb2chest_x", room:"Master Bedroom-2", name:"Daily-use storage \u2014 chest of drawers (4 ft)", unit:"No.", qty:1, on:true, rate:30000, src:"Allowance \u00b7 to confirm", spec:"4 ft chest of drawers on soft-close channels, 18mm HDHMR. Allowance."},
+      {id:"mb2org_x", room:"M. Dress-2", name:"Wardrobe accessories \u2014 tie, belt and jewellery organisers, trouser pull-out, valet rail", unit:"set", qty:1, on:true, rate:35000, src:"Allowance \u00b7 to confirm", spec:"Hettich / H\u00e4fele wardrobe accessories. Allowance."},
+      {id:"mb2safe_x", room:"M. Dress-2", name:"Concealed electronic safe built into the wardrobe", unit:"No.", qty:1, on:true, rate:28000, src:"Allowance \u00b7 to confirm", spec:"Digital safe (Godrej / Yale), approx. 30 L."},
+      {id:"mb2vacc_x", room:"M. Dress-2", name:"Dressing vanity storage \u2014 bangle rods, jewellery trays, handbag shelves", unit:"set", qty:1, on:true, rate:25000, src:"Allowance \u00b7 to confirm", spec:"Allowance; final as per selection."},
+      {id:"mb2nook_x", room:"Master Bedroom-2", name:"Window-side seating nook \u2014 built-in bench with storage and cushions (6 ft)", unit:"No.", qty:1, on:true, rate:45000, src:"Allowance \u00b7 to confirm", spec:"Built-in bench (not a couch) with drawers below, upholstered cushion and back bolsters."},
+      {id:"mb2shelf_x", room:"Master Bedroom-2", name:"Floating / built-in corner display shelving", unit:"set", qty:1, on:true, rate:18000, src:"Allowance \u00b7 to confirm", spec:"Corner shelves with concealed LED. Allowance."},
+    ]},
+    {note:"Client brief \u2014 Bedroom-4 = Pranav's bedroom (blue theme)", items:[
+      {id:"b4round_x", room:"Bedroom-4 (Pranav)", name:"King-size round bed \u2014 replaces the standard king bed", unit:"No.", qty:1, on:true, rate:130000, src:"Allowance \u00b7 to confirm", spec:"Round king bed with upholstered headboard and base. Mattress excluded. Allowance."},
+      {id:"b4trophy_x", room:"Bedroom-4 (Pranav)", name:"Trophy display showcase with glass shutters and LED (5 ft \u00d7 7 ft)", unit:"sq.ft.", qty:35, on:true, selected:"Premium", src:"Allowance \u00b7 to confirm", options:LOOSE},
+      {id:"b4desk_x", room:"Bedroom-4 (Pranav)", name:"Study desk (5 ft) with overhead storage cabinets", unit:"No.", qty:1, on:true, rate:45000, src:"Allowance \u00b7 to confirm", spec:"Wall-hung desk with drawers and overhead cabinets, 18mm HDHMR in laminate."},
+      {id:"b4chair_x", room:"Bedroom-4 (Pranav)", name:"Accent lounge chair", unit:"No.", qty:1, on:true, rate:25000, src:"Allowance \u00b7 to confirm", spec:"Single upholstered lounge chair. Allowance."},
+    ]},
+    {note:"Client brief \u2014 Bedroom-3 = Study room (WFH)", items:[
+      {id:"b3read_x", room:"Bedroom-3 (Study)", name:"Reading seating \u2014 lounge chair with side table", unit:"set", qty:1, on:true, rate:30000, src:"Allowance \u00b7 to confirm", spec:"Allowance."},
+      {id:"b3books_x", room:"Bedroom-3 (Study)", name:"Built-in display and book shelving (6 ft \u00d7 8 ft)", unit:"sq.ft.", qty:48, on:true, selected:"Standard", src:"Allowance \u00b7 to confirm", options:LOOSE},
+    ]},
+    {note:"Floor polishing — existing wooden flooring, first floor", items:[
+      {id:"woodpolish", room:"First floor: Master Bedroom-2, Bedroom-4, Bedroom-3, Family room", name:"Diamond polishing of the existing wooden flooring", unit:"sq.ft.", qty:762, rate:70, on:true, src:"Agreed rate", spec:"Diamond polishing of the existing wooden flooring on the first (upper) floor: Master Bedroom-2 (212 sq.ft.), Bedroom-4 (204 sq.ft.), Bedroom-3 (169 sq.ft.) and the Family room (177 sq.ft.) = 762 sq.ft. at \u20b970/sq.ft. Done at the end of the job, after all woodwork and painting. Walk-in dress rooms not included."},
+    ]},
   ]
 },
 {
@@ -702,9 +794,12 @@ const SECTIONS = [
     {note:null, items:[
       {id:"mirrors", room:"6 toilets", name:"Bathroom mirrors", unit:"No.", qty:6, rate:15000, on:true, src:"Agreed rate",
        spec:"5mm Saint-Gobain mirror with bevelled edge, framed, approx. 2 ft × 3 ft. Agreed rate ₹15,000 per mirror."},
-      {id:"vanity", room:"6 toilets", name:"Vanity unit under the existing basin (2 ft)", unit:"No.", qty:6, on:false, selected:"Laminate", src:"Optional", options:VAN},
+      {id:"vanity", room:"M. Toilet-1, M. Toilet-2, Bedroom-2 toilet", name:"Vanity unit under the existing basin (2 ft)", unit:"No.", qty:3, on:true, selected:"Laminate", src:"Optional", options:VAN},
       {id:"shower", room:"Toilet-1, Toilet-2, Toilet-3, Toilet-4, M. Toilet-2", name:"Glass shower partition", unit:"No.", qty:5, rate:16500, on:true, src:"Market rate · to confirm",
        spec:"10mm toughened clear glass partition with SS 304 hinges / clamps and seals, approx. 15 sq.ft. per toilet, fixed on the existing tiles. Required in every toilet except the MBR washroom (M. Toilet-1), which already has one. Size per toilet to be measured."},
+    ]},
+    {note:"Client brief \u2014 en-suite storage", items:[
+      {id:"wcover_x", room:"M. Toilet-1, M. Toilet-2", name:"Overhead small storage cabinet above the WC / vanity", unit:"No.", qty:2, on:true, rate:12000, src:"Allowance \u00b7 to confirm", spec:"Wall-hung cabinet in BWP ply with laminate, for toiletries."},
     ]},
   ]
 },
@@ -718,6 +813,11 @@ const SECTIONS = [
        spec:"Outdoor lounge set (2-seater + 2 chairs + coffee table), weatherproof, with planters, one per living-room balcony."},
       {id:"balsmall", room:"Balcony-2 & Balcony-4", name:"Bistro set", unit:"set", qty:2, rate:25000, on:false, src:"Optional · allowance",
        spec:"Outdoor bistro set (2 chairs + table), weatherproof."},
+    ]},
+    {note:"Client brief \u2014 Main balcony (Balcony-1): greenery and lounge", items:[
+      {id:"mbgreen_x", room:"Balcony-1 (main)", name:"Greenery \u2014 planters, plants and drip watering", unit:"lumpsum", qty:1, on:true, rate:60000, src:"Allowance \u00b7 to confirm", spec:"Planters along the railing and a vertical garden panel, plants and drip irrigation. Allowance."},
+      {id:"mblounge_x", room:"Balcony-1 (main)", name:"Outdoor lounge seating with a coffee table", unit:"set", qty:1, on:true, rate:45000, src:"Allowance \u00b7 to confirm", spec:"Weather-proof outdoor sofa / chairs and table. Allowance."},
+      {id:"mbdecor_x", room:"Balcony-1 (main)", name:"Decorative features \u2014 wall cladding and outdoor lights", unit:"lumpsum", qty:1, on:true, rate:40000, src:"Allowance \u00b7 to confirm", spec:"Feature cladding on the balcony wall and outdoor wall lights. Flooring is not part of this BOQ."},
     ]},
   ]
 },
@@ -742,6 +842,10 @@ const KITCHEN_CONFIG = [];
 /* =====================================================================
    STATE
    ===================================================================== */
+/* Client brief (Nov 2026): defaults changed on items built by bedroomSet() */
+const BRIEF_DEFAULTS = {mb1lounge:true, b3desk:true, b1bed:false, b4bed:false};
+SECTIONS.forEach(s=>s.groups.forEach(g=>g.items.forEach(it=>{ if(it.id in BRIEF_DEFAULTS) it.on=BRIEF_DEFAULTS[it.id];
+  if(it.id==="b1bed") it.name+=" — replaced by the sofa-cum-bed"; if(it.id==="b4bed") it.name+=" — replaced by the round bed"; })));
 const ALL_ITEMS = [];
 SECTIONS.forEach(s=>s.groups.forEach(g=>g.items.forEach(it=>{ it._sec=s; ALL_ITEMS.push(it); })));
 const BY_ID = Object.fromEntries(ALL_ITEMS.map(i=>[i.id,i]));
@@ -754,7 +858,7 @@ function specOf(it){ return it.options ? it.options[it.selected].spec : it.spec;
 function secTotal(s){ let t=0; s.groups.forEach(g=>g.items.forEach(it=>{ if(it.on) t+=amtOf(it); })); return t; }
 function grandTotal(){ return SECTIONS.reduce((t,s)=>t+secTotal(s),0); }
 
-const STORAGE_KEY = 'mridulExperionDuplexCostBuilder_v1';
+const STORAGE_KEY = 'mridulExperionDuplexCostBuilder_v4';
 function saveState(){
   try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(Object.fromEntries(ALL_ITEMS.map(i=>[i.id,{on:i.on,selected:i.selected}])))); }catch(e){}
 }
@@ -786,8 +890,8 @@ function toggleItem(id, val){ BY_ID[id].on=val; saveState(); renderMain(); }
 const CATEGORIES = [
   {id:"c_civil", label:"Civil Work", test:id=>/^(kwall|kplaster|kdebris|kxwall|kxplaster|wallmat)$/.test(id),
    intro:"Wall materials (cement, stone dust, etc.), breaking the kitchen wall for the open kitchen, the optional kitchen extension into the utility room, plastering and debris removal. Flooring, doors, windows and bathroom work are not part of this BOQ."},
-  {id:"c_ceiling", label:"False Ceiling", test:id=>/^(ceil\d+|ceilk|ply)$/.test(id),
-   intro:"Gypsum / POP false ceiling room by room, moisture-resistant kitchen ceiling and ply support for fixtures. Included in the total; optional for the client, so any room can be switched off (cove lighting under Electrical & Lighting goes with it)."},
+  {id:"c_ceiling", label:"False Ceiling", test:id=>/^(ceil\d+|ceilk|ply|covep\d+)$/.test(id),
+   intro:"POP false ceiling room by room in the entire area except the washrooms (kitchen and utility rooms included), with gypsum as an alternative on each line, and ply support for fixtures. POP cove along every room boundary at ₹130/rft. Any room can be switched off (cove lighting under Electrical & Lighting goes with it)."},
   {id:"c_elec", label:"Electrical & Lighting", test:id=>/^(elec|cove|spots|kled)$/.test(id),
    intro:"Electrical work at ₹250/sq.ft. on the carpet area, Philips spotlights, under-cabinet LED and (with the false ceiling) cove lighting."},
   {id:"c_paint", label:"POP Punning & Paint", test:id=>/^(paint|punning)$/.test(id),
@@ -798,16 +902,19 @@ const CATEGORIES = [
    intro:"Kitchen hardware (Hettich / Ebco), as per the client's selection: switched off until chosen. Wardrobe hardware is likewise as per selection."},
   {id:"c_stone", label:"Stone & Plumbing", test:id=>/^(ktop|kxtop|kplumb)$/.test(id),
    intro:"Kitchen counter in granite / quartz and the kitchen plumbing fit-out on existing points."},
-  {id:"c_furn", label:"Loose Furniture", test:id=>/(bed|side|sofa|coffee|lounge)$/.test(id)||id==="dtable",
+  {id:"c_furn", label:"Loose Furniture", test:id=>/(bed|side|sofa|coffee|lounge)$/.test(id)||id==="dtable"||id==="lfurnallow",
    intro:"Beds, bedside tables, sofas, coffee tables, the dining table and lounge seating."},
   {id:"c_shop", label:"Shopping Items", test:id=>/^(chand|ctrack|cfabric|kblind|mesh|sink|dryer|mirrors|pwmirror|shower|balbig|balsmall)$/.test(id),
    intro:"Bought-out items supplied and fixed by us: chandelier, curtains and tracks, kitchen blind, mosquito mesh, kitchen sink and mixer, cloth dryers, mirrors, glass shower partitions and balcony furniture."},
+  {id:"c_serv", label:"Services & Appliances", test:id=>false,
+   intro:"From the client brief: AC provision, speaker provision, CCTV, the dishwasher provision in the kitchen and the projector screen and mounting in the upper lounge. Appliances (ACs, air purifiers, geyser, RO, dishwasher, fans, projector) are not part of this BOQ."},
   {id:"c_site", label:"Site Expenses", test:id=>id==="siteexp",
    intro:"Site protection, casual labour, site cleaning, transportation and wastage at ₹50/sq.ft. of carpet area."},
   {id:"c_fees", label:"Project Handling Fees", test:id=>id==="designexec",
    intro:"Project handling fees (design + execution) at ₹100/sq.ft. of carpet area."},
 ];
-ALL_ITEMS.forEach(it=>{ const c=CATEGORIES.find(c=>c.test(it.id)); it._cat=c?c.id:null; });
+const NEWCAT = {"woodpolish": "c_civil", "linen_x": "c_wood", "iron_x": "c_hw", "acprov_x": "c_serv", "speaker_x": "c_serv", "cctv_x": "c_serv", "endwall_x": "c_wood", "maindoor_x": "c_wood", "extent_x": "c_civil", "understair_x": "c_wood", "foyerdemo_x": "c_civil", "liftwic_x": "c_wood", "liftshoe_x": "c_wood", "pwdoor_x": "c_wood", "lcarpet_x": "c_shop", "lchand_x": "c_shop", "lconcept_x": "c_wood", "island_x": "c_wood", "islandtop_x": "c_stone", "pantry_x": "c_wood", "appltower_x": "c_wood", "applgarage_x": "c_wood", "dwprov_x": "c_serv", "mb1btv_x": "c_wood", "mb1ctab_x": "c_furn", "mb1org_x": "c_hw", "mb1safe_x": "c_hw", "mb1vacc_x": "c_hw", "b1temple_x": "c_wood", "b1sofabed_x": "c_furn", "b2dress_x": "c_wood", "projwall_x": "c_wood", "projscreen_x": "c_serv", "projprov_x": "c_serv", "knpantry_x": "c_wood", "knstation_x": "c_wood", "kntop_x": "c_stone", "kntable_x": "c_furn", "mb2chest_x": "c_wood", "mb2org_x": "c_hw", "mb2safe_x": "c_hw", "mb2vacc_x": "c_hw", "mb2nook_x": "c_wood", "mb2shelf_x": "c_wood", "b4round_x": "c_furn", "b4trophy_x": "c_wood", "b4desk_x": "c_wood", "b4chair_x": "c_furn", "b3read_x": "c_furn", "b3books_x": "c_wood", "wcover_x": "c_wood", "mbgreen_x": "c_shop", "mblounge_x": "c_furn", "mbdecor_x": "c_civil"};
+ALL_ITEMS.forEach(it=>{ const c=NEWCAT[it.id]?CATEGORIES.find(c=>c.id===NEWCAT[it.id]):CATEGORIES.find(c=>c.test(it.id)); it._cat=c?c.id:null; });
 const UNCAT = ALL_ITEMS.filter(i=>!i._cat).map(i=>i.id); if(UNCAT.length) console.warn("Uncategorised:",UNCAT);
 function catItems(c){ return ALL_ITEMS.filter(i=>i._cat===c.id); }
 function catTotal(c){ return catItems(c).reduce((t,it)=>t+(it.on?amtOf(it):0),0); }
@@ -879,13 +986,13 @@ function panelOverview(){
       <b>Upper floor:</b> Living 6095 × 5000 (20'0" × 16'5") · Family room 3660 × 4480 (12'0" × 14'9") · 1525 mm wide passage · Puja 2240 × 1615 · Master Bedroom-2 3650 × 5380 + M. Dress-2 + M. Toilet-2 · Bedroom-4 4305 × 4385 + Dress + Toilet-4 + Balcony-4 · Bedroom-3 3960 × 3965 + Toilet-3 · Utility room, utility toilet · Balcony-3 6370 × 1800 · Utility balcony 5240 × 1345. Carpet area approx. 1,713 sq.ft. incl. toilets.<br>
       Rooms approx. 2,922 sq.ft. + toilets approx. 539 sq.ft. (6 bedroom toilets, 2 utility toilets, powder room) = <b>carpet area approx. 3,453 sq.ft.</b> (lower 1,740 + upper 1,713), balconies excluded (approx. 508 sq.ft.).</div></div>
     <div class="item"><div class="item-title">Scope covered</div><div class="item-spec" style="margin-bottom:0">
-      <b>Entire duplex:</b> gypsum false ceiling with cove lighting (optional, included in the total), electrical work, Philips cove and spot lighting, POP punning on walls (₹45/sq.ft.), Royale-grade paint (₹60/sq.ft.), wall materials (₹100 × carpet area ÷ 3), site expenses (₹50/sq.ft.: protection, casual labour, cleaning, transportation, wastage), all-new electrical (₹250/sq.ft.), blackout + sheer curtains, kitchen blind; optional mosquito mesh.<br>
+      <b>Entire duplex:</b> POP false ceiling everywhere except the washrooms, with cove lighting (included in the total), electrical work, Philips cove and spot lighting, POP punning on walls (₹45/sq.ft.), Royale-grade paint (₹60/sq.ft.), wall materials (₹100 × carpet area ÷ 3), site expenses (₹50/sq.ft.: protection, casual labour, cleaning, transportation, wastage), all-new electrical (₹250/sq.ft.), blackout + sheer curtains, kitchen blind, a ₹10,00,000 loose furniture allowance; optional mosquito mesh.<br>
       <b>Lower floor — living & dining:</b> TV unit, sofa set, coffee table, feature wall, 6-seater dining, crockery unit, chandelier, shoe cabinet, powder-room mirror; optional entry feature wall.<br>
       <b>Kitchen & utility:</b> open kitchen (kitchen wall towards the living / dining broken, subject to structural check), optional extension of the kitchen into the lower utility room for more space, L-shaped laminate modular kitchen with tall unit at ₹1,800/sq.ft., kitchen hardware as per selection, stone counter, sink, under-cabinet LED, plumbing fit-out; utility units and cloth dryers on both floors.<br>
       <b>Bedrooms (both floors):</b> PU-finish wardrobes at ₹2,200/sq.ft. (hardware extra, as per selection) in all dress rooms and Bedrooms 1 & 3, dressers in the master dress rooms, beds at ₹1,00,000 each, bedside tables at ₹15,000 per piece and bed-back walls in all six bedrooms; TV units (₹1,20,000) only in the Guest Bedroom (Bedroom-1) and Bedroom-2; extra storage in Master Bedroom-1, designed as the parents' room; optional lounge seating and study desks.<br>
       <b>Upper floor — living, family & pooja:</b> TV unit, sofa set, coffee table and the pooja unit (placed in the upper living area as per Vastu); TV unit, curved sofa with armchairs and coffee table in the family room; optional feature walls and passage panelling.<br>
       <b>Toilets:</b> mirrors in the six bedroom toilets, glass shower partitions in all toilets except the MBR washroom; optional vanities.<br>
-      <b>Not included:</b> flooring, sanitaryware, doors and windows (all existing retained), bathroom tiling and plumbing, bar units (Jain family), civil work other than the open-kitchen wall, appliances, chimney and hob, mattresses, ACs, switch plates, MCBs, DB, staircase and railing work, and decorative fixtures other than those listed.</div></div>
+      <b>Not included:</b> flooring (except diamond polishing of the existing wooden floors in the first-floor bedrooms and family room), sanitaryware, doors and windows (all existing retained), bathroom tiling and plumbing, bar units (Jain family), civil work other than the open-kitchen wall, appliances, chimney and hob, mattresses, ACs, switch plates, MCBs, DB, staircase and railing work, and decorative fixtures other than those listed.</div></div>
     <div class="item"><div class="item-title">Material standards used throughout</div><div class="item-spec" style="margin-bottom:0">
       <b>Boards:</b> HDHMR (Action TESA / Greenpanel) for dry-area carcasses; 18mm BWP ply (Century / Greenply) for wet areas.<br>
       <b>Surfaces:</b> 1mm laminate (Merino / Greenlam), 1.2mm acrylic (Rehau / Merino Luxe), 2K PU paint (ICA / Sirca); 2mm PVC edge banding (Rehau).<br>
@@ -914,7 +1021,7 @@ function panelCostSheet(){
     ${rows}
     <div class="grand"><div><div class="label">Grand Total (excl. GST)</div><div class="cap-note">Mr. Mridul · Experion Duplex · Both floors · Revision 1</div></div><div class="value">${fmt(grandTotal())}</div></div>
     <div class="actions"><button class="cta" onclick="window.print()">Print / Save as PDF</button><button class="cta ghost" onclick="resetAll()">Reset to recommended</button></div>
-    <p class="foot-note">Excludes GST, flooring of any kind, sanitaryware, bathroom tiling and plumbing (existing retained), civil work other than the open-kitchen wall opening (which is subject to the builder’s structural drawing and society approval), appliances, chimney and hob, mattresses, ACs, switch plates, MCBs, DB, staircase and railing work, and light fixtures other than the Philips lighting and chandelier listed. Ceiling, electrical, paint, plumbing, stone and woodwork rates follow the Indéva master BOQ (labour + material). Quantities are measured from the builder’s plans and will be confirmed on site measurement. Items marked "Allowance" are budget figures that change with your selection; items marked "to confirm" are dealer or market rates, or quantities to be fixed on site; items marked "Optional" are off by default and not in the total.</p>
+    <p class="foot-note">Excludes GST, flooring (except polishing of the existing wooden floors on the first floor), sanitaryware, bathroom tiling and plumbing (existing retained), civil work other than the open-kitchen wall opening (which is subject to the builder’s structural drawing and society approval), appliances, chimney and hob, mattresses, ACs, switch plates, MCBs, DB, staircase and railing work, and light fixtures other than the Philips lighting and chandelier listed. Ceiling, electrical, paint, plumbing, stone and woodwork rates follow the Indéva master BOQ (labour + material). Quantities are measured from the builder’s plans and will be confirmed on site measurement. Items marked "Allowance" are budget figures that change with your selection; items marked "to confirm" are dealer or market rates, or quantities to be fixed on site; items marked "Optional" are off by default and not in the total.</p>
   </section>`;
 }
 let currentTab='overview', showAllMode=false;
