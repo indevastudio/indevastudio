@@ -516,11 +516,8 @@ const SECTIONS = [
        spec:"Cove patta (strip) along the false-ceiling coves, 300 rft at the agreed rate of ₹110/rft."},
     ]},
     {note:"Electrical — modifications to the builder's wiring", items:[
-      {id:"elec", room:"Both floors incl. toilets", name:"Electrical work — new and relocated points", unit:"sq.ft.", qty:3453, on:true, selected:"All new points", src:"Agreed rate",
-       options:{
-        "Existing conduits":{rate:100, spec:"New points and relocation of the builder's points for the new furniture and lighting layout, using the existing conduits and wiring where possible: chiselling, AKG PVC conduits, boxing, Finolex / Polycab / KEI wires, and labour for fitting architectural lights, exhaust fans, switches and MCBs. 3,453 sq.ft. carpet area (rooms + toilets, balconies excluded) × ₹100 (Indéva master BOQ). Switch plates, MCBs, DB and fixtures excluded."},
-        "All new points":{rate:250, spec:"Complete electrical work with all new points throughout, 3,453 sq.ft. carpet area × agreed rate ₹250/sq.ft.: internal chiselling, AKG PVC conduits, boxing, Finolex / Polycab / KEI wires, and labour for fitting architectural lights, exhaust fans, switches and MCBs. Rate as per Indéva master BOQ. Switch plates, MCBs, DB and fixtures excluded."}
-       }},
+      {id:"elec", room:"Both floors incl. toilets", name:"Electrical work — new and relocated points", unit:"sq.ft.", qty:3453, rate:160, on:true, src:"Agreed rate",
+       spec:"Electrical work for the new furniture and lighting layout, 3,453 sq.ft. carpet area × agreed rate ₹160/sq.ft.: new points and relocation of the builder's points, internal chiselling, AKG PVC conduits, boxing, Finolex / Polycab / KEI wires, and labour for fitting architectural lights, exhaust fans, switches and MCBs. Switch plates, MCBs, DB and fixtures excluded."},
       {id:"ply", room:"False-ceiling areas", name:"Ply support for light fixtures (chandelier, pendants)", unit:"sq.ft.", qty:30, rate:100, on:true, src:"Optional",
        spec:"Plywood backing in the ceiling for the dining chandelier, pendants and heavy fixtures on both floors. Rate as per Indéva master BOQ (low-side ply work)."},
     ]},
@@ -529,10 +526,6 @@ const SECTIONS = [
        spec:"Philips LED strip with driver and aluminium profile in the false-ceiling coves. Lower floor: living 72 rft, dining 41, Master Bedroom-1 59, Bedroom-2 57, Bedroom-1 52. Upper floor: living 73, family room 54, Master Bedroom-2 59, Bedroom-4 57, Bedroom-3 52. Quantity from room perimeters on the plan; confirm on site."},
       {id:"spots", room:"Both floors", name:"Philips Spotlights (COB)", unit:"No.", qty:113, rate:650, on:true, src:"Qty estimate",
        spec:"Philips COB spotlights, approx. 1 per 25 sq.ft. of false ceiling, across the living rooms, dining, kitchen, family room, lobby and passage, puja rooms, bedrooms and dress rooms. Confirm on the lighting layout."},
-    ]},
-    {note:"POP punning — walls (approx. 7,820 sq.ft. of wall surface; ceilings excluded)", items:[
-      {id:"punning", room:"All walls, both floors", name:"POP punning on walls", unit:"sq.ft.", qty:7820, rate:45, on:true, src:"Agreed rate",
-       spec:"POP punning on all wall surfaces to get a true, smooth base for the emulsion paint (walls only, as measured for paint: 10,740 sq.ft. of walls + ceilings less approx. 2,922 sq.ft. of ceilings). 7,820 sq.ft. × ₹45/sq.ft."},
     ]},
     {note:"Wall materials & site expenses", items:[
       {id:"wallmat", room:"Both floors", name:"Materials for walls — cement, stone dust, etc.", unit:"lumpsum", qty:1, rate:50000, on:true, src:"Agreed rate",
@@ -627,7 +620,7 @@ const SECTIONS = [
       {id:"kwall", room:"Kitchen ↔ Dining wall", name:"Dismantling the kitchen wall towards the living / dining for the open kitchen (approx. 8 ft × 10 ft)", unit:"sq.ft.", qty:80, rate:40, on:true, src:"Subject to structural check",
        spec:"Dismantling of the brick wall with plaster between the kitchen and the dining, cutting back and making good the edges. Rate as per Indéva master BOQ. Experion towers use RCC shear walls in places: only a non-structural masonry wall can be removed, so this needs the builder's structural drawing and society approval before work starts."},
       {id:"kplaster", room:"Kitchen ↔ Dining wall", name:"Plastering and edge finishing of the new opening", unit:"sq.ft.", qty:40, rate:40, on:true,
-       spec:"Cement plaster on the cut wall ends, soffit and junctions, ready for punning and paint. Rate as per Indéva master BOQ."},
+       spec:"Cement plaster on the cut wall ends, soffit and junctions, ready for paint. Rate as per Indéva master BOQ."},
       {id:"kdebris", room:"Kitchen", name:"Removal of construction debris", unit:"trolley", qty:2, rate:2000, on:true,
        spec:"Debris removal by trolley. Rate as per Indéva master BOQ. Lift usage as per society rules."},
       {id:"kbreak", room:"Kitchen ↔ Dining", name:"Breakfast counter on the open side (5 ft)", unit:"sq.ft.", qty:15, on:false, selected:"Standard", src:"Optional", options:LOOSE},
@@ -882,9 +875,9 @@ const CATEGORIES = [
   {id:"c_ceiling", label:"False Ceiling", test:id=>/^(ceil\d+|ceilk|ply|covep\d+|covepatta)$/.test(id),
    intro:"POP false ceiling room by room in the entire area except the washrooms (kitchen and utility rooms included), with gypsum as an alternative on each line, and ply support for fixtures. POP cove along every room boundary at ₹130/rft. Any room can be switched off (cove lighting under Electrical & Lighting goes with it)."},
   {id:"c_elec", label:"Electrical & Lighting", test:id=>/^(elec|cove|spots|kled)$/.test(id),
-   intro:"Electrical work at ₹250/sq.ft. on the carpet area, Philips spotlights, under-cabinet LED and (with the false ceiling) cove lighting."},
-  {id:"c_paint", label:"POP Punning & Paint", test:id=>/^(paint|punning)$/.test(id),
-   intro:"POP punning on all walls at ₹45/sq.ft. and Royale-grade emulsion on walls and ceilings of all rooms at ₹60/sq.ft."},
+   intro:"Electrical work at ₹160/sq.ft. on the carpet area, Philips spotlights, under-cabinet LED and (with the false ceiling) cove lighting."},
+  {id:"c_paint", label:"Paint", test:id=>/^(paint)$/.test(id),
+   intro:"Royale-grade emulsion on walls and ceilings of all rooms at ₹60/sq.ft."},
   {id:"c_wood", label:"Woodwork", test:id=>/^(kcab|kbreak|crockery|shoe|foyerwall|lutil|uutil|upuja|vanity|mb1chest)$/.test(id)||/(ward|store|dresser|tv|wall|desk)$/.test(id),
    intro:"Everything made by our carpenters / factory: laminate kitchen, laminate wardrobes, the parents' storage unit, dressers, TV units, pooja unit, crockery, shoe and utility units, feature walls and bed-back panelling, vanities and study desks."},
   {id:"c_hw", label:"Hardware", test:id=>/^hw_/.test(id),
@@ -975,7 +968,7 @@ function panelOverview(){
       <b>Upper floor:</b> Living 6095 × 5000 (20'0" × 16'5") · Family room 3660 × 4480 (12'0" × 14'9") · 1525 mm wide passage · Puja 2240 × 1615 · Master Bedroom-2 3650 × 5380 + M. Dress-2 + M. Toilet-2 · Bedroom-4 4305 × 4385 + Dress + Toilet-4 + Balcony-4 · Bedroom-3 3960 × 3965 + Toilet-3 · Utility room, utility toilet · Balcony-3 6370 × 1800 · Utility balcony 5240 × 1345. Carpet area approx. 1,713 sq.ft. incl. toilets.<br>
       Rooms approx. 2,922 sq.ft. + toilets approx. 539 sq.ft. (6 bedroom toilets, 2 utility toilets, powder room) = <b>carpet area approx. 3,453 sq.ft.</b> (lower 1,740 + upper 1,713), balconies excluded (approx. 508 sq.ft.).</div></div>
     <div class="item"><div class="item-title">Scope covered</div><div class="item-spec" style="margin-bottom:0">
-      <b>Entire duplex:</b> POP false ceiling everywhere except the washrooms, with cove lighting (included in the total), electrical work, Philips cove and spot lighting, POP punning on walls (₹45/sq.ft.), Royale-grade paint (₹60/sq.ft.), wall materials (₹50,000 lumpsum), site expenses (₹50/sq.ft.: protection, casual labour, cleaning, wastage), all-new electrical (₹250/sq.ft.), blackout + sheer curtains, kitchen blind, a ₹10,00,000 loose furniture allowance; optional mosquito mesh.<br>
+      <b>Entire duplex:</b> POP false ceiling everywhere except the washrooms, with cove lighting (included in the total), electrical work, Philips cove and spot lighting, Royale-grade paint (₹60/sq.ft.), wall materials (₹50,000 lumpsum), site expenses (₹50/sq.ft.: protection, casual labour, cleaning, wastage), electrical work (₹160/sq.ft.), blackout + sheer curtains, kitchen blind, a ₹10,00,000 loose furniture allowance; optional mosquito mesh.<br>
       <b>Lower floor — living & dining:</b> TV unit, sofa set, coffee table, feature wall, 6-seater dining, crockery unit, chandelier, shoe cabinet, powder-room mirror; optional entry feature wall.<br>
       <b>Kitchen & utility:</b> open kitchen (kitchen wall towards the living / dining broken, subject to structural check), L-shaped laminate modular kitchen with tall unit at ₹1,800/sq.ft., kitchen hardware as per selection, stone counter, sink, under-cabinet LED, plumbing fit-out; utility units and cloth dryers on both floors.<br>
       <b>Bedrooms (both floors):</b> laminate wardrobes at ₹1,400/sq.ft. (hardware extra, as per selection; acrylic ₹1,800 and PU ₹2,200 as options) in all dress rooms and Bedrooms 1 & 3, dressers in the master dress rooms, beds at ₹1,00,000 each, bedside tables at ₹15,000 per piece and bed-back walls in all six bedrooms; TV units in the Guest Bedroom (Bedroom-1, ₹1,20,000) and a light TV unit in Bedroom-2 (₹40,000); extra storage in Master Bedroom-1, designed as the parents' room; optional lounge seating and study desks.<br>
