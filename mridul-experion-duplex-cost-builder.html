@@ -879,17 +879,32 @@ const CATEGORIES = [
   {id:"c_site", label:"Site Expenses", test:id=>id==="siteexp",
    intro:"Site protection, casual labour, site cleaning and wastage at ₹50/sq.ft. of carpet area."},
   {id:"c_fees", label:"Design Fees", test:id=>id==="designexec",
-   intro:"Design fees at ₹100/sq.ft. of carpet area."},
+   intro:"Design fees at ₹100/sq.ft. of carpet area (₹3,45,300), paid in four stages as per the onboarding and payment schedule below."},
 ];
 const NEWCAT = {"woodpolish": "c_civil", "linen_x": "c_wood", "acprov_x": "c_serv", "speaker_x": "c_serv", "endwall_x": "c_wood", "maindoor_x": "c_wood", "doorpu": "c_wood", "extent_x": "c_civil", "understair_x": "c_wood", "foyerdemo_x": "c_civil", "liftwic_x": "c_wood", "liftshoe_x": "c_wood", "pwdoor_x": "c_wood", "lcarpet_x": "c_shop", "lchand_x": "c_shop", "lconcept_x": "c_wood", "island_x": "c_wood", "islandtop_x": "c_stone", "pantry_x": "c_wood", "appltower_x": "c_wood", "applgarage_x": "c_wood", "dwprov_x": "c_serv", "mb1btv_x": "c_wood", "mb1ctab_x": "c_furn", "mb1org_x": "c_hw", "mb1safe_x": "c_hw", "mb1vacc_x": "c_hw", "b1temple_x": "c_wood", "b1sofabed_x": "c_furn", "b2dress_x": "c_wood", "knstation_x": "c_wood", "kntop_x": "c_stone", "kntable_x": "c_furn", "mb2chest_x": "c_wood", "mb2org_x": "c_hw", "mb2safe_x": "c_hw", "mb2vacc_x": "c_hw", "mb2nook_x": "c_wood", "mb2shelf_x": "c_wood", "b4round_x": "c_furn", "b4trophy_x": "c_wood", "b4desk_x": "c_wood", "b4chair_x": "c_furn", "b3read_x": "c_furn", "b3books_x": "c_wood", "wcover_x": "c_wood"};
 ALL_ITEMS.forEach(it=>{ const c=NEWCAT[it.id]?CATEGORIES.find(c=>c.id===NEWCAT[it.id]):CATEGORIES.find(c=>c.test(it.id)); it._cat=c?c.id:null; });
 const UNCAT = ALL_ITEMS.filter(i=>!i._cat).map(i=>i.id); if(UNCAT.length) console.warn("Uncategorised:",UNCAT);
 function catItems(c){ return ALL_ITEMS.filter(i=>i._cat===c.id); }
 function catTotal(c){ return catItems(c).reduce((t,it)=>t+(it.on?amtOf(it):0),0); }
+const FEE_SCHEDULE = [
+  {amt:100000, title:"Design Initiation & Ground Floor Drawings", desc:"Token payment to initiate the design process and begin the 2D layout drawings for the ground floor."},
+  {amt:100000, title:"First Floor 2D Working Drawings", desc:"Payment to initiate the first-floor design development and 2D working drawings."},
+  {amt:50000, title:"Material Selection & Market Visits", desc:"Payment towards material selection, market visits, sourcing and finalisation of materials."},
+  {amt:100000, title:"3D Visualisation", desc:"Payment towards processing and development of 3D renders for all designated areas."}
+];
+function feeScheduleBlock(){
+  const tot=FEE_SCHEDULE.reduce((a,x)=>a+x.amt,0);
+  return `<div class="cs-group fee-sched"><h3>Design Onboarding &amp; Payment Schedule</h3>
+    <p class="csd" style="margin:0 0 10px">Total onboarding amount: <b>${fmt(BY_ID.designexec?amtOf(BY_ID.designexec):0)}</b> (Design Fees, 3,453 sq.ft. × ₹100).</p>
+    <table class="cs"><thead><tr><th>#</th><th>Stage</th><th class="num">Amount</th></tr></thead><tbody>
+    ${FEE_SCHEDULE.map((x,i)=>`<tr><td>${i+1}</td><td><b>${x.title}</b><br><span class="csd">${x.desc}</span></td><td class="num">${fmt(x.amt)}</td></tr>`).join('')}
+    <tr><td></td><td style="text-align:right;font-weight:600">Total of the four listed instalments</td><td class="num" style="font-weight:700">${fmt(tot)}</td></tr></tbody></table></div>`;
+}
 function panelCategory(c){
   const bySec=[]; catItems(c).forEach(it=>{ let g=bySec.find(x=>x.sec===it._sec); if(!g){ g={sec:it._sec, items:[]}; bySec.push(g);} g.items.push(it); });
   return `<section class="panel" id="panel-${c.id}" data-trade="1">
     <div class="panel-head"><h2>${c.label}</h2><p>${c.intro} Switching an item on or off here also changes it in its room tab; nothing is counted twice.</p></div>
+    ${c.id==='c_fees'?feeScheduleBlock():''}
     ${bySec.map(g=>`<div class="divider-note">${g.sec.tab||g.sec.title}</div>`+g.items.map(renderItem).join('')).join('')}
     <div class="subtotal-strip"><span>${c.label} subtotal</span><span class="val">${fmt(catTotal(c))}</span></div>
   </section>`;
@@ -987,6 +1002,7 @@ function panelCostSheet(){
     <div class="panel-head"><h2>Cost Sheet</h2><p>Built from your current selections. Only the items that are switched on are listed and counted.</p></div>
     ${catSummaryTable()}
     ${rows}
+    ${feeScheduleBlock()}
     <div class="grand"><div><div class="label">Grand Total (excl. GST)</div><div class="cap-note">Mr. Mridul · Experion Duplex · Both floors · Revision 1</div></div><div class="value">${fmt(grandTotal())}</div></div>
     <div class="actions"><button class="cta" onclick="window.print()">Print / Save as PDF</button><button class="cta ghost" onclick="resetAll()">Reset to recommended</button></div>
     <p class="foot-note">Excludes GST, flooring (except polishing of the existing wooden floors on the first floor), sanitaryware, bathroom tiling and plumbing (existing retained), civil work other than the open-kitchen wall opening (which is subject to the builder’s structural drawing and society approval), appliances, chimney and hob, mattresses, ACs, switch plates, MCBs, DB, staircase and railing work, and light fixtures other than the Philips lighting and chandelier listed. Ceiling, electrical, paint, plumbing, stone and woodwork rates follow the Indéva master BOQ (labour + material). Quantities are measured from the builder’s plans and will be confirmed on site measurement. Items marked "Allowance" are budget figures that change with your selection; items marked "to confirm" are dealer or market rates, or quantities to be fixed on site; items marked "Optional" are off by default and not in the total.</p>
