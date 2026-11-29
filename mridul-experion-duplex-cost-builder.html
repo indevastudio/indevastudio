@@ -511,6 +511,10 @@ const SECTIONS = [
     {note:"POP cove along the boundary of every false-ceiling area — 982 rft at ₹130/rft (room perimeters; lobby and passage estimated). Washrooms excluded.", items:
       [["Living (lower) 20'0\" × 16'1\"", 72], ["Dining 12'0\" × 8'8\"", 41], ["Entry lobby + bedroom lobby (estimated)", 58], ["Master Bedroom-1 12'0\" × 17'8\"", 59], ["M. Dress-1 8'2\" × 7'11\"", 32], ["Bedroom-2 14'2\" × 14'5\"", 57], ["Dress (Bedroom-2) 6'1\" × 8'0\"", 28], ["Bedroom-1 13'0\" × 13'0\"", 52], ["Puja (lower) 7'4\" × 5'4\"", 25], ["Kitchen (lower floor) 12'0\" × 11'1\"", 46], ["Utility room (lower) 6'9\" × 6'9\"", 27], ["Living (upper) 20'0\" × 16'5\"", 73], ["Family room 12'0\" × 14'9\"", 54], ["Passage (1525 mm wide) + landing (estimated)", 78], ["Master Bedroom-2 12'0\" × 17'8\"", 59], ["M. Dress-2 8'2\" × 7'11\"", 32], ["Bedroom-4 14'2\" × 14'5\"", 57], ["Dress (Bedroom-4) 6'1\" × 8'0\"", 28], ["Bedroom-3 13'0\" × 13'0\"", 52], ["Puja (upper) 7'4\" × 5'4\"", 25], ["Utility room (upper) 6'9\" × 6'9\"", 27]].map(([room,q],i)=>({id:"covep"+i, room:room, name:"False ceiling cove — boundary running feet", unit:"rft", qty:q, rate:130, on:true, src:"Agreed rate", spec:"POP cove / pelmet profile along the full boundary of the room's false ceiling, to hold the concealed LED strip. Measured on the room perimeter in running feet. Agreed rate ₹130/rft. The LED strip itself is a separate line under Electrical & Lighting."}))
     },
+    {note:"False ceiling cove patta", items:[
+      {id:"covepatta", room:"False-ceiling areas, both floors", name:"False ceiling cove patta", unit:"rft", qty:300, rate:110, on:true, src:"Agreed rate",
+       spec:"Cove patta (strip) along the false-ceiling coves, 300 rft at the agreed rate of ₹110/rft."},
+    ]},
     {note:"Electrical — modifications to the builder's wiring", items:[
       {id:"elec", room:"Both floors incl. toilets", name:"Electrical work — new and relocated points", unit:"sq.ft.", qty:3453, on:true, selected:"All new points", src:"Agreed rate",
        options:{
@@ -890,7 +894,7 @@ function toggleItem(id, val){ BY_ID[id].on=val; saveState(); renderMain(); }
 const CATEGORIES = [
   {id:"c_civil", label:"Civil Work", test:id=>/^(kwall|kplaster|kdebris|kxwall|kxplaster|wallmat)$/.test(id),
    intro:"Wall materials (cement, stone dust, etc.), breaking the kitchen wall for the open kitchen, the optional kitchen extension into the utility room, plastering and debris removal. Flooring, doors, windows and bathroom work are not part of this BOQ."},
-  {id:"c_ceiling", label:"False Ceiling", test:id=>/^(ceil\d+|ceilk|ply|covep\d+)$/.test(id),
+  {id:"c_ceiling", label:"False Ceiling", test:id=>/^(ceil\d+|ceilk|ply|covep\d+|covepatta)$/.test(id),
    intro:"POP false ceiling room by room in the entire area except the washrooms (kitchen and utility rooms included), with gypsum as an alternative on each line, and ply support for fixtures. POP cove along every room boundary at ₹130/rft. Any room can be switched off (cove lighting under Electrical & Lighting goes with it)."},
   {id:"c_elec", label:"Electrical & Lighting", test:id=>/^(elec|cove|spots|kled)$/.test(id),
    intro:"Electrical work at ₹250/sq.ft. on the carpet area, Philips spotlights, under-cabinet LED and (with the false ceiling) cove lighting."},
