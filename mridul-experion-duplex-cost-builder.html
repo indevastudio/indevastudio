@@ -132,7 +132,7 @@
   input:checked + .slider:before{ transform:translateX(16px); }
 
   .amount{ font-weight:700; font-size:15px; white-space:nowrap; }
-  .amount.off{ color:#b9b0a2; text-decoration:line-through; }
+  .amount.off{ color:#83807A; font-size:13px; font-weight:600; }
 
   .options{ display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
   .opt{
@@ -176,7 +176,7 @@
   }
   table.cs td{ padding:7px 8px; border-bottom:1px solid #f0ebe0; vertical-align:top; }
   table.cs td.num, table.cs th.num{ text-align:right; white-space:nowrap; }
-  table.cs tr.excluded td{ color:#b9b0a2; text-decoration:line-through; }
+  table.cs tr.excluded td{ color:#83807A; }
 
   .grand{
     background:var(--espresso); color:#fff; border-radius:var(--radius);
@@ -738,7 +738,6 @@ const SECTIONS = [
             {id:"upuja", room:"Living (upper) — as per Vastu", name:"Pooja unit in the upper living area (approx. 4 ft wide × 7 ft high)", unit:"No.", qty:1, on:true, selected:"Standard", options:PUJA},
     ]},
     {note:"Client brief \u2014 Kitchenette / pantry (location to confirm on the upper floor)", items:[
-      {id:"knpantry_x", room:"Kitchenette (upper)", name:"Compact pantry cabinets (base + wall, approx. 30 sq.ft.)", unit:"sq.ft.", qty:30, on:true, selected:"Standard", src:"Allowance \u00b7 to confirm", options:LOOSE},
       {id:"knstation_x", room:"Kitchenette (upper)", name:"Appliance station \u2014 mini fridge, coffee machine and induction (4 ft)", unit:"sq.ft.", qty:20, on:true, selected:"Standard", src:"Allowance \u00b7 to confirm", options:LOOSE},
       {id:"kntop_x", room:"Kitchenette (upper)", name:"Counter top for the appliance station \u2014 quartz", unit:"sq.ft.", qty:8, on:true, rate:250, src:"Agreed rate", spec:"Quartz top with cut-out for the induction."},
       {id:"kntable_x", room:"Kitchenette (upper)", name:"4-seater round dining / breakfast table", unit:"set", qty:1, on:true, rate:45000, src:"Allowance \u00b7 to confirm", spec:"Round table with 4 chairs. Allowance."},
@@ -903,7 +902,7 @@ const CATEGORIES = [
   {id:"c_fees", label:"Project Handling Fees", test:id=>id==="designexec",
    intro:"Project handling fees (design + execution) at ₹100/sq.ft. of carpet area."},
 ];
-const NEWCAT = {"woodpolish": "c_civil", "linen_x": "c_wood", "iron_x": "c_hw", "acprov_x": "c_serv", "speaker_x": "c_serv", "endwall_x": "c_wood", "maindoor_x": "c_wood", "extent_x": "c_civil", "understair_x": "c_wood", "foyerdemo_x": "c_civil", "liftwic_x": "c_wood", "liftshoe_x": "c_wood", "pwdoor_x": "c_wood", "lcarpet_x": "c_shop", "lchand_x": "c_shop", "lconcept_x": "c_wood", "island_x": "c_wood", "islandtop_x": "c_stone", "pantry_x": "c_wood", "appltower_x": "c_wood", "applgarage_x": "c_wood", "dwprov_x": "c_serv", "mb1btv_x": "c_wood", "mb1ctab_x": "c_furn", "mb1org_x": "c_hw", "mb1safe_x": "c_hw", "mb1vacc_x": "c_hw", "b1temple_x": "c_wood", "b1sofabed_x": "c_furn", "b2dress_x": "c_wood", "knpantry_x": "c_wood", "knstation_x": "c_wood", "kntop_x": "c_stone", "kntable_x": "c_furn", "mb2chest_x": "c_wood", "mb2org_x": "c_hw", "mb2safe_x": "c_hw", "mb2vacc_x": "c_hw", "mb2nook_x": "c_wood", "mb2shelf_x": "c_wood", "b4round_x": "c_furn", "b4trophy_x": "c_wood", "b4desk_x": "c_wood", "b4chair_x": "c_furn", "b3read_x": "c_furn", "b3books_x": "c_wood", "wcover_x": "c_wood", "mbgreen_x": "c_shop", "mblounge_x": "c_furn", "mbdecor_x": "c_civil"};
+const NEWCAT = {"woodpolish": "c_civil", "linen_x": "c_wood", "iron_x": "c_hw", "acprov_x": "c_serv", "speaker_x": "c_serv", "endwall_x": "c_wood", "maindoor_x": "c_wood", "extent_x": "c_civil", "understair_x": "c_wood", "foyerdemo_x": "c_civil", "liftwic_x": "c_wood", "liftshoe_x": "c_wood", "pwdoor_x": "c_wood", "lcarpet_x": "c_shop", "lchand_x": "c_shop", "lconcept_x": "c_wood", "island_x": "c_wood", "islandtop_x": "c_stone", "pantry_x": "c_wood", "appltower_x": "c_wood", "applgarage_x": "c_wood", "dwprov_x": "c_serv", "mb1btv_x": "c_wood", "mb1ctab_x": "c_furn", "mb1org_x": "c_hw", "mb1safe_x": "c_hw", "mb1vacc_x": "c_hw", "b1temple_x": "c_wood", "b1sofabed_x": "c_furn", "b2dress_x": "c_wood", "knstation_x": "c_wood", "kntop_x": "c_stone", "kntable_x": "c_furn", "mb2chest_x": "c_wood", "mb2org_x": "c_hw", "mb2safe_x": "c_hw", "mb2vacc_x": "c_hw", "mb2nook_x": "c_wood", "mb2shelf_x": "c_wood", "b4round_x": "c_furn", "b4trophy_x": "c_wood", "b4desk_x": "c_wood", "b4chair_x": "c_furn", "b3read_x": "c_furn", "b3books_x": "c_wood", "wcover_x": "c_wood", "mbgreen_x": "c_shop", "mblounge_x": "c_furn", "mbdecor_x": "c_civil"};
 ALL_ITEMS.forEach(it=>{ const c=NEWCAT[it.id]?CATEGORIES.find(c=>c.id===NEWCAT[it.id]):CATEGORIES.find(c=>c.test(it.id)); it._cat=c?c.id:null; });
 const UNCAT = ALL_ITEMS.filter(i=>!i._cat).map(i=>i.id); if(UNCAT.length) console.warn("Uncategorised:",UNCAT);
 function catItems(c){ return ALL_ITEMS.filter(i=>i._cat===c.id); }
@@ -947,7 +946,7 @@ function renderItem(it){
   return `<div class="item">
     <div class="item-top">
       <div class="item-head">${it.img&&REF_IMAGES[it.img]?`<img class="thumb" src="${REF_IMAGES[it.img].src}" alt="" loading="lazy" onclick="openLightbox('${it.img}')" title="${REF_IMAGES[it.img].cap}">`:''}<div><div class="item-room">${it.room}</div><div class="item-title">${it.name} ${badge}</div></div></div>
-      <div class="toggle-row"><span class="amount ${it.on?'':'off'}">${fmt(amt)}</span>
+      <div class="toggle-row"><span class="amount ${it.on?'':'off'}">${it.on?fmt(amt):'Not included'}</span>
         <label class="switch"><input type="checkbox" ${it.on?'checked':''} onchange="toggleItem('${it.id}',this.checked)"><span class="slider"></span></label></div>
     </div>
     <div class="item-spec">${num(it.qty)+' '+it.unit+' × '+fmt(rateOf(it))}${it.options?` — <b>${it.selected}</b>`:''}</div>
@@ -1002,11 +1001,11 @@ function panelCostSheet(){
   let rows='';
   SECTIONS.forEach(s=>{
     rows += `<div class="cs-group"><h3>${s.letter}. ${s.title}</h3><table class="cs"><thead><tr><th>Item</th><th>Specification</th><th class="num">Amount</th></tr></thead><tbody>
-      ${s.groups.map(g=>g.items.map(it=>`<tr class="${it.on?'':'excluded'}"><td><b>${it.room}</b> — ${it.name}<br><span class="csd">${num(it.qty)+' '+it.unit+' × '+fmt(rateOf(it))}${it.options?' · '+it.selected:''}</span></td><td class="csd">${specOf(it)}</td><td class="num">${fmt(amtOf(it))}</td></tr>`).join('')).join('')}
+      ${s.groups.map(g=>g.items.filter(it=>it.on).map(it=>`<tr><td><b>${it.room}</b> — ${it.name}<br><span class="csd">${num(it.qty)+' '+it.unit+' × '+fmt(rateOf(it))}${it.options?' · '+it.selected:''}</span></td><td class="csd">${specOf(it)}</td><td class="num">${fmt(amtOf(it))}</td></tr>`).join('')).join('')}
       <tr><td colspan="2" style="text-align:right;font-weight:600">Subtotal</td><td class="num" style="font-weight:700">${fmt(secTotal(s))}</td></tr></tbody></table></div>`;
   });
   return `<section class="panel" id="panel-costsheet">
-    <div class="panel-head"><h2>Cost Sheet</h2><p>Built from your current selections. Switched-off items are struck through and not counted.</p></div>
+    <div class="panel-head"><h2>Cost Sheet</h2><p>Built from your current selections. Only the items that are switched on are listed and counted.</p></div>
     ${catSummaryTable()}
     ${rows}
     <div class="grand"><div><div class="label">Grand Total (excl. GST)</div><div class="cap-note">Mr. Mridul · Experion Duplex · Both floors · Revision 1</div></div><div class="value">${fmt(grandTotal())}</div></div>
