@@ -729,12 +729,19 @@ const SECTIONS = [
   ]
 },
 {
-  id:"ubeds", tab:"Upper — Bedrooms", letter:"F", title:"Upper Floor — Master Bedroom-2 (12'0\" × 17'8\") + M. Dress-2, Bedroom-4 (14'2\" × 14'5\") + Dress, Bedroom-3 (13'0\" × 13'0\")",
-  intro:"The upper floor repeats the lower bedroom layout: Master Bedroom-2 with its walk-in dress (8'2\" × 7'11\") and toilet, Bedroom-4 with its dress (6'1\" × 8'0\"), toilet and Balcony-4, and Bedroom-3 with its own toilet. No TV units are planned in the upper-floor bedrooms.",
+  id:"ubeds", tab:"Upper — Bedrooms", letter:"F", title:"Upper Floor — Master Bedroom-2 (12'0\" × 17'8\") + M. Dress-2, Pranav's Bedroom / Bedroom-4 (14'2\" × 14'5\") + Dress, Bedroom-3 (13'0\" × 13'0\")",
+  intro:"The upper floor repeats the lower bedroom layout: Master Bedroom-2 with its walk-in dress (8'2\" × 7'11\") and toilet, Bedroom-4 (Pranav's bedroom, blue theme) with its dress (6'1\" × 8'0\"), toilet and Balcony-4, and Bedroom-3 with its own toilet. No TV units are planned in the upper-floor bedrooms.",
   hero:[],
   groups:[
     {note:"Master Bedroom-2 + M. Dress-2", items: bedroomSet("mb2","Master Bedroom-2",{wardRoom:"M. Dress-2", wardLabel:"Walk-in wardrobe — L-shape (8 ft + 6 ft × 9 ft high)", wardQty:126, bed:"K", wallLabel:"12 ft × 9 ft", wallQty:108, dresser:true, lounge:"Lounge seating — 2 accent chairs + centre coffee table", loungeRate:45000, loungeSpec:"Pair of upholstered accent chairs (fabric / leatherette on a solid-wood or metal frame) with a centre coffee table (marble / sintered-stone or veneer top), for the lounge corner shown on the plan, in place of the 2-seater sofa. Allowance: chairs approx. ₹15,000 each + coffee table approx. ₹15,000; final as per your selection."})},
-    {note:"Bedroom-4 + Dress", items: bedroomSet("b4","Bedroom-4",{wardRoom:"Dress (Bedroom-4)", wardLabel:"Walk-in wardrobe — L-shape (6 ft + 6 ft × 9 ft high)", wardQty:108, bed:"K", wallLabel:"12 ft × 9 ft", wallQty:108, lounge:"Lounge chairs (pair) + side table"})},
+    {note:"Pranav's Bedroom (Bedroom-4) + Dress \u2014 blue theme", items: (()=>{ const a=bedroomSet("b4","Pranav's Bedroom (Bedroom-4)",{wardRoom:"Dress (Pranav's Bedroom)", wardLabel:"Walk-in wardrobe \u2014 L-shape (6 ft + 6 ft \u00d7 9 ft high)", wardQty:108, bed:"K", wallLabel:"12 ft \u00d7 9 ft", wallQty:108}).filter(i=>i.id!=="b4bed");
+      a.splice(1,0,
+      {id:"b4round_x", room:"Pranav's Bedroom (Bedroom-4)", name:"Bed \u2014 King-size round, upholstered (blue theme)", unit:"No.", qty:1, on:true, rate:130000, src:"Allowance \u00b7 to confirm", spec:"Round king bed with upholstered headboard and base. Mattress excluded. Allowance."});
+      a.push(
+      {id:"b4trophy_x", room:"Pranav's Bedroom (Bedroom-4)", name:"Trophy display showcase with glass shutters and LED (5 ft \u00d7 7 ft)", unit:"sq.ft.", qty:35, on:true, selected:"Premium", src:"Allowance \u00b7 to confirm", options:LOOSE},
+      {id:"b4desk_x", room:"Pranav's Bedroom (Bedroom-4)", name:"Study desk (5 ft) with overhead storage cabinets", unit:"No.", qty:1, on:true, rate:45000, src:"Allowance \u00b7 to confirm", spec:"Wall-hung desk with drawers and overhead cabinets, 18mm HDHMR in laminate."},
+      {id:"b4chair_x", room:"Pranav's Bedroom (Bedroom-4)", name:"Accent lounge chair", unit:"No.", qty:1, on:true, rate:25000, src:"Allowance \u00b7 to confirm", spec:"Single upholstered lounge chair. Allowance."});
+      return a; })()},
     {note:"Bedroom-3", items: bedroomSet("b3","Bedroom-3",{wardLabel:"Wardrobe (7 ft wide × 9 ft high)", wardQty:63, bed:"Q", wallLabel:"10 ft × 9 ft", wallQty:90, desk:true})},
     {note:"Client brief \u2014 Master Bedroom-2 (different theme): storage, organisers, safe, window nook", items:[
       {id:"mb2chest_x", room:"Master Bedroom-2", name:"Daily-use storage \u2014 chest of drawers (4 ft)", unit:"No.", qty:1, on:true, rate:30000, src:"Allowance \u00b7 to confirm", spec:"4 ft chest of drawers on soft-close channels, 18mm HDHMR. Allowance."},
@@ -743,12 +750,6 @@ const SECTIONS = [
       {id:"mb2vacc_x", room:"M. Dress-2", name:"Dressing vanity storage \u2014 bangle rods, jewellery trays, handbag shelves", unit:"set", qty:1, on:true, rate:25000, src:"Allowance \u00b7 to confirm", spec:"Allowance; final as per selection."},
       {id:"mb2nook_x", room:"Master Bedroom-2", name:"Window-side seating nook \u2014 built-in bench with storage and cushions (6 ft)", unit:"No.", qty:1, on:true, rate:45000, src:"Allowance \u00b7 to confirm", spec:"Built-in bench (not a couch) with drawers below, upholstered cushion and back bolsters."},
       {id:"mb2shelf_x", room:"Master Bedroom-2", name:"Floating / built-in corner display shelving", unit:"set", qty:1, on:true, rate:18000, src:"Allowance \u00b7 to confirm", spec:"Corner shelves with concealed LED. Allowance."},
-    ]},
-    {note:"Client brief \u2014 Bedroom-4 = Pranav's bedroom (blue theme)", items:[
-      {id:"b4round_x", room:"Bedroom-4 (Pranav)", name:"King-size round bed \u2014 replaces the standard king bed", unit:"No.", qty:1, on:true, rate:130000, src:"Allowance \u00b7 to confirm", spec:"Round king bed with upholstered headboard and base. Mattress excluded. Allowance."},
-      {id:"b4trophy_x", room:"Bedroom-4 (Pranav)", name:"Trophy display showcase with glass shutters and LED (5 ft \u00d7 7 ft)", unit:"sq.ft.", qty:35, on:true, selected:"Premium", src:"Allowance \u00b7 to confirm", options:LOOSE},
-      {id:"b4desk_x", room:"Bedroom-4 (Pranav)", name:"Study desk (5 ft) with overhead storage cabinets", unit:"No.", qty:1, on:true, rate:45000, src:"Allowance \u00b7 to confirm", spec:"Wall-hung desk with drawers and overhead cabinets, 18mm HDHMR in laminate."},
-      {id:"b4chair_x", room:"Bedroom-4 (Pranav)", name:"Accent lounge chair", unit:"No.", qty:1, on:true, rate:25000, src:"Allowance \u00b7 to confirm", spec:"Single upholstered lounge chair. Allowance."},
     ]},
     {note:"Client brief \u2014 Bedroom-3 = Study room (WFH)", items:[
       {id:"b3read_x", room:"Bedroom-3 (Study)", name:"Reading seating \u2014 lounge chair with side table", unit:"set", qty:1, on:true, rate:30000, src:"Allowance \u00b7 to confirm", spec:"Allowance."},
@@ -811,9 +812,9 @@ const KITCHEN_CONFIG = [];
    STATE
    ===================================================================== */
 /* Client brief (Nov 2026): defaults changed on items built by bedroomSet() */
-const BRIEF_DEFAULTS = {mb1lounge:true, b3desk:true, b1bed:false, b4bed:false};
+const BRIEF_DEFAULTS = {mb1lounge:true, b3desk:true, b1bed:false};
 SECTIONS.forEach(s=>s.groups.forEach(g=>g.items.forEach(it=>{ if(it.id in BRIEF_DEFAULTS) it.on=BRIEF_DEFAULTS[it.id];
-  if(it.id==="b1bed") it.name+=" — replaced by the sofa-cum-bed"; if(it.id==="b4bed") it.name+=" — replaced by the round bed"; })));
+  if(it.id==="b1bed") it.name+=" — replaced by the sofa-cum-bed"; })));
 const ALL_ITEMS = [];
 SECTIONS.forEach(s=>s.groups.forEach(g=>g.items.forEach(it=>{ it._sec=s; ALL_ITEMS.push(it); })));
 const BY_ID = Object.fromEntries(ALL_ITEMS.map(i=>[i.id,i]));
