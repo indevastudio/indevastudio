@@ -804,10 +804,12 @@ const SECTIONS = [
   ]
 },
 {
-  id:"design", tab:null, letter:"I", title:"Design Fees", intro:"", hero:[],
+  id:"design", tab:null, letter:"I", title:"Design Fees & Project Handling Fees", intro:"", hero:[],
   groups:[{note:null, items:[
     {id:"designexec", room:"Both floors incl. toilets", name:"Design Fees", unit:"sq.ft.", qty:3453, rate:100, on:true, src:"Agreed rate",
      spec:"Design fees covering design (space planning, 3D views, working drawings, BOQ) and execution (procurement, vendor coordination, material handling, quality checks and site supervision through to handover), at ₹100/sq.ft. of carpet area: 3,453 sq.ft. (rooms + toilets, balconies excluded)."},
+    {id:"handling", room:"Entire project", name:"Project handling fees — 5% of the works", unit:"lumpsum", qty:1, pct:5, on:true, src:"5% of works",
+     spec:"Project handling fees at 5% of the value of all works selected in this BOQ (design fees excluded): procurement, vendor and site coordination, material handling, quality checks and project management through to handover. Updates automatically with your selections."},
   ]}]
 },
 ];
@@ -892,8 +894,8 @@ const CATEGORIES = [
    intro:"From the client brief: AC provision, speaker provision and the dishwasher provision in the kitchen. Appliances and equipment (ACs, air purifiers, geyser, RO, dishwasher, fans, projector and screen, CCTV) are procured by the client and are not part of this BOQ."},
   {id:"c_site", label:"Site Expenses", test:id=>id==="siteexp",
    intro:"Site protection, casual labour, site cleaning and wastage at ₹50/sq.ft. of carpet area."},
-  {id:"c_fees", label:"Design Fees", test:id=>id==="designexec",
-   intro:"Design fees at ₹100/sq.ft. of carpet area (₹3,45,300), paid in four stages as per the onboarding and payment schedule below."},
+  {id:"c_fees", label:"Design & Handling Fees", test:id=>id==="designexec"||id==="handling",
+   intro:"Design fees at ₹100/sq.ft. of carpet area (₹3,45,300), paid in four stages as per the onboarding and payment schedule below, and project handling fees at 5% of the value of the works selected."},
 ];
 const NEWCAT = {"woodpolish": "c_civil", "linen_x": "c_wood", "acprov_x": "c_serv", "speaker_x": "c_serv", "endwall_x": "c_wood", "maindoor_x": "c_wood", "doorpu": "c_wood", "extent_x": "c_civil", "understair_x": "c_wood", "foyerdemo_x": "c_civil", "liftwic_x": "c_wood", "liftshoe_x": "c_wood", "pwdoor_x": "c_wood", "lcarpet_x": "c_shop", "lchand_x": "c_shop", "lconcept_x": "c_wood", "island_x": "c_wood", "islandtop_x": "c_stone", "pantry_x": "c_wood", "appltower_x": "c_wood", "applgarage_x": "c_wood", "dwprov_x": "c_serv", "mb1btv_x": "c_wood", "mb1ctab_x": "c_furn", "mb1org_x": "c_hw", "mb1safe_x": "c_hw", "mb1vacc_x": "c_hw", "b1temple_x": "c_wood", "b1sofabed_x": "c_furn", "b2dress_x": "c_wood", "knstation_x": "c_wood", "kntop_x": "c_stone", "kntable_x": "c_furn", "mb2chest_x": "c_wood", "mb2org_x": "c_hw", "mb2safe_x": "c_hw", "mb2vacc_x": "c_hw", "mb2nook_x": "c_wood", "mb2shelf_x": "c_wood", "b4round_x": "c_furn", "b4trophy_x": "c_wood", "b4desk_x": "c_wood", "b4chair_x": "c_furn", "b3read_x": "c_furn", "b3books_x": "c_wood", "wcover_x": "c_wood"};
 ALL_ITEMS.forEach(it=>{ const c=NEWCAT[it.id]?CATEGORIES.find(c=>c.id===NEWCAT[it.id]):CATEGORIES.find(c=>c.test(it.id)); it._cat=c?c.id:null; });
@@ -923,10 +925,28 @@ function panelCategory(c){
     <div class="subtotal-strip"><span>${c.label} subtotal</span><span class="val">${fmt(catTotal(c))}</span></div>
   </section>`;
 }
+const EXCLUSIONS = [
+  "Flooring, except the diamond polishing of the existing wooden floors in the first-floor bedrooms and family room.",
+  "Sanitaryware and CP fittings (the existing ones are reused), bathroom tiling, waterproofing and bathroom plumbing.",
+  "Windows, and new internal doors (the existing internal doors are PU-polished). Only the main door and the powder-room door are included, as listed.",
+  "Civil and structural work other than the open-kitchen wall and the items listed; structural approval from the builder / society, if needed.",
+  "Appliances: chimney, hob, oven, microwave, refrigerator, dishwasher, washing machine, RO, geyser, ACs, air purifiers, fans, projector and CCTV (procured by the client).",
+  "Mattresses, décor and accessories, and decorative lights other than those listed.",
+  "Switch plates, MCBs and the distribution board.",
+  "Staircase structure and railing work (only the staircase wall panelling is included, as an option).",
+  "Bar units.",
+  "Kitchen and wardrobe hardware, until selected: billed as per the brand and model chosen.",
+  "Digital door lock.",
+  "Paint is taken as a 5,000 sq.ft. lumpsum here; it will be calculated as per actuals.",
+  "Any work not listed in this BOQ, and changes requested after approval, are billed separately."
+];
+function exclusionsBlock(){
+  return `<div class="cs-group"><h3>Scope exclusions</h3><table class="cs"><tbody>${EXCLUSIONS.map((e,i)=>`<tr><td class="csd" style="width:28px">${i+1}.</td><td>${e}</td></tr>`).join('')}</tbody></table></div>`;
+}
 function catSummaryTable(){
   return `<div class="cs-group"><h3>Category-wise summary</h3><table class="cs"><thead><tr><th>Category</th><th class="num">Amount</th></tr></thead><tbody>
     ${CATEGORIES.map(c=>`<tr><td><b>${c.label}</b></td><td class="num">${fmt(catTotal(c))}</td></tr>`).join('')}
-    <tr><td style="text-align:right;font-weight:600">Total</td><td class="num" style="font-weight:700">${fmt(grandTotal())}</td></tr></tbody></table></div>`;
+    <tr><td style="text-align:right;font-weight:600">Total</td><td class="num" style="font-weight:700">${fmt(grandTotal())}</td></tr></tbody></table></div>`+exclusionsBlock();
 }
 
 const TABS = [{id:"overview", label:"Overview"}, {id:"categories", label:"By Category"}]
@@ -989,7 +1009,7 @@ function panelOverview(){
       <b>Bedrooms (both floors):</b> laminate wardrobes at ₹1,400/sq.ft. (hardware extra, as per selection; acrylic ₹1,800 and PU ₹2,200 as options) in all dress rooms and Bedrooms 1 & 3, dressers in the master dress rooms, beds at ₹1,00,000 each, bedside tables at ₹15,000 per piece and bed-back walls in all six bedrooms; TV units with storage at ₹75,000 (laminate finish) only in Master Bedroom-1 and Bedroom-2 (light unit, ₹40,000), plus the family room upstairs; extra storage in Master Bedroom-1, designed as the parents' room; optional lounge seating and study desks.<br>
       <b>Upper floor — living, family & pooja:</b> sofa set, coffee table and the pooja unit (placed in the upper living area as per Vastu); TV unit, curved sofa with armchairs and coffee table in the family room; optional feature walls and staircase wall panelling.<br>
       <b>Toilets:</b> mirrors in the six bedroom toilets, glass shower partitions in all toilets except the MBR washroom; optional vanities.<br>
-      <b>Not included:</b> flooring (except diamond polishing of the existing wooden floors in the first-floor bedrooms and family room), sanitaryware, new doors and windows (existing retained; the existing doors are PU-polished), bathroom tiling and plumbing, bar units (Jain family), civil work other than the open-kitchen wall, appliances, chimney and hob, mattresses, ACs, switch plates, MCBs, DB, staircase and railing work, and decorative fixtures other than those listed.</div></div>
+      <b>Fees:</b> design fees at ₹100/sq.ft. of carpet area, and project handling fees at 5% of the works selected.<br>       <b>Scope exclusions:</b> flooring (except diamond polishing of the existing wooden floors in the first-floor bedrooms and family room), sanitaryware and CP fittings, bathroom tiling, waterproofing and plumbing, windows and new internal doors (the existing doors are PU-polished; the main door and powder-room door are listed), civil work other than the open-kitchen wall, appliances, chimney and hob, ACs, mattresses, décor, switch plates, MCBs, DB, staircase and railing work, bar units, digital lock, hardware until selected, and decorative fixtures other than those listed. Paint is calculated as per actuals. The full list is in the Cost Sheet summary.</div></div>
     <div class="item"><div class="item-title">Material standards used throughout</div><div class="item-spec" style="margin-bottom:0">
       <b>Boards:</b> HDHMR (Action TESA / Greenpanel) for dry-area carcasses; 18mm BWP ply (Century / Greenply) for wet areas.<br>
       <b>Surfaces:</b> 1mm laminate (Merino / Greenlam), 1.2mm acrylic (Rehau / Merino Luxe), 2K PU paint (ICA / Sirca); 2mm PVC edge banding (Rehau).<br>
