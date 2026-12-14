@@ -514,6 +514,11 @@ const CEIL = {
   POP:{rate:140, spec:"Birla POP suspended ceiling on GI framing with chicken mesh, primer. Rate ₹140/sq.ft. The cove is a separate line at ₹110/rft."}
 };
 
+const PAINTOPT = {
+  "Asian Paints Royale (matt finish)":{rate:60, spec:"Asian Paints Royale Matt, roller finish, 2 coats, over primer and 2 coats of putty, on walls and ceilings of all rooms. Lumpsum of 5,000 sq.ft. × ₹60/sq.ft. Paint will be calculated as per actuals: the final bill is on the area measured on site."},
+  "Plastic emulsion":{rate:35, spec:"Plastic emulsion paint (Asian Paints Tractor Emulsion / equivalent), roller finish, 2 coats, over primer and putty, on walls and ceilings of all rooms. Lumpsum of 5,000 sq.ft. × ₹35/sq.ft. Paint will be calculated as per actuals: the final bill is on the area measured on site."}
+};
+
 const SECTIONS = [
 {
   id:"house", tab:"Entire Duplex", letter:"A", title:"Entire Duplex — Ceiling, Electrical, Lighting, Paint, Curtains (both floors)",
@@ -545,9 +550,8 @@ const SECTIONS = [
       {id:"siteexp", room:"Both floors", name:"Site expenses — site protection, casual labour, site cleaning & wastage", unit:"sq.ft.", qty:3453, rate:50, on:true, src:"Agreed rate",
        spec:"Protection of the existing flooring, doors, windows and sanitaryware during work; casual / helper labour; regular site cleaning and final cleaning before handover; and material wastage. 3,453 sq.ft. carpet area × ₹50/sq.ft."},
     ]},
-    {note:"Paint — 5,000 sq.ft. lumpsum for now; paint will be calculated as per actuals", items:[
-      {id:"paint", room:"Both floors", name:"Paint — walls and ceilings (lumpsum, as per actuals)", unit:"sq.ft.", qty:5000, rate:60, on:true, src:"Lumpsum · as per actuals",
-       spec:"Asian Paints Royale / Dulux Velvet Touch / Berger Silk plastic emulsion, roller finish, 2 coats, over primer and putty, on walls and ceilings of all rooms. Lumpsum of 5,000 sq.ft. × agreed rate ₹60/sq.ft. Paint will be calculated as per actuals: the final bill is on the area measured on site."},
+    {note:"Paint — choose: Asian Paints Royale (matt finish) ₹60/sq.ft. or plastic emulsion ₹35/sq.ft.; 5,000 sq.ft. lumpsum for now, calculated as per actuals", items:[
+      {id:"paint", room:"Both floors", name:"Paint — walls and ceilings (lumpsum, as per actuals)", unit:"sq.ft.", qty:5000, on:true, src:"Lumpsum · as per actuals", selected:"Asian Paints Royale (matt finish)", options:PAINTOPT},
     ]},
     {note:"Curtains & mesh — 13 openings (lower: living balcony ×2, Master Bedroom-1, Bedroom-2 ×2, Bedroom-1; upper: living balcony ×2, family room, Master Bedroom-2, Pranav's Bedroom ×2, Bedroom-3)", items:[
       {id:"ctrack", room:"13 openings", name:"Curtain tracks — double (blackout + sheer)", unit:"openings", qty:13, on:true, selected:"Standard", src:"Market rate · to confirm",
@@ -885,7 +889,7 @@ const CATEGORIES = [
   {id:"c_elec", label:"Electrical & Lighting", test:id=>/^(elec|cove|spots|kled)$/.test(id),
    intro:"Electrical work at ₹160/sq.ft. on the carpet area, Philips spotlights, under-cabinet LED and (with the false ceiling) cove lighting."},
   {id:"c_paint", label:"Paint", test:id=>/^(paint)$/.test(id),
-   intro:"Royale-grade emulsion on walls and ceilings at ₹60/sq.ft., taken as a 5,000 sq.ft. lumpsum for now. Paint will be calculated as per actuals."},
+   intro:"Asian Paints Royale (matt finish) at ₹60/sq.ft. or plastic emulsion at ₹35/sq.ft. on walls and ceilings, taken as a 5,000 sq.ft. lumpsum for now. Paint will be calculated as per actuals."},
   {id:"c_wood", label:"Woodwork", test:id=>/^(kcab|kbreak|crockery|shoe|foyerwall|lutil|uutil|upuja|vanity|mb1chest)$/.test(id)||/(ward|store|dresser|tv|wall|desk)$/.test(id),
    intro:"Everything made by our carpenters / factory: laminate kitchen, laminate wardrobes, the parents' storage unit, dressers, TV units, pooja unit, crockery, shoe and utility units, feature walls and bed-back panelling, vanities and study desks."},
   {id:"c_hw", label:"Hardware", test:id=>/^hw_/.test(id),
@@ -1009,7 +1013,7 @@ function panelOverview(){
       <b>Upper floor:</b> Living 6095 × 5000 (20'0" × 16'5") · Family room 3660 × 4480 (12'0" × 14'9") · 1525 mm wide passage · Puja 2240 × 1615 · Master Bedroom-2 3650 × 5380 + M. Dress-2 + M. Toilet-2 · Pranav's Bedroom (Bedroom-4 on the plan) 4305 × 4385 + Dress + Pranav's Toilet (Toilet-4) + Pranav's Balcony (Balcony-4) · Bedroom-3 3960 × 3965 + Toilet-3 · Utility room, utility toilet · Balcony-3 6370 × 1800 · Utility balcony 5240 × 1345. Carpet area approx. 1,713 sq.ft. incl. toilets.<br>
       Rooms approx. 2,922 sq.ft. + toilets approx. 539 sq.ft. (6 bedroom toilets, 2 utility toilets, powder room) = <b>carpet area approx. 3,453 sq.ft.</b> (lower 1,740 + upper 1,713), balconies excluded (approx. 508 sq.ft.).</div></div>
     <div class="item"><div class="item-title">Scope covered</div><div class="item-spec" style="margin-bottom:0">
-      <b>Entire duplex:</b> POP false ceiling everywhere except the washrooms, with cove lighting (included in the total), electrical work, Philips cove and spot lighting, Royale-grade paint (₹60/sq.ft., 5,000 sq.ft. lumpsum, calculated as per actuals), wall materials (₹50,000 lumpsum), site expenses (₹50/sq.ft.: protection, casual labour, cleaning, wastage), electrical work (₹160/sq.ft.), blackout + sheer curtains, kitchen blind; optional mosquito mesh.<br>
+      <b>Entire duplex:</b> POP false ceiling everywhere except the washrooms, with cove lighting (included in the total), electrical work, Philips cove and spot lighting, paint — Asian Paints Royale matt ₹60/sq.ft. or plastic emulsion ₹35/sq.ft. (5,000 sq.ft. lumpsum, calculated as per actuals), wall materials (₹50,000 lumpsum), site expenses (₹50/sq.ft.: protection, casual labour, cleaning, wastage), electrical work (₹160/sq.ft.), blackout + sheer curtains, kitchen blind; optional mosquito mesh.<br>
       <b>Lower floor — living & dining:</b> sofa set, coffee table, feature wall, 6-seater dining, crockery unit, chandelier, shoe cabinet, powder-room mirror; optional entry feature wall.<br>
       <b>Kitchen & utility:</b> open kitchen (kitchen wall towards the living / dining broken, subject to structural check), L-shaped modular kitchen with tall unit, island, pantry and appliance tower (laminate Merino ₹1,400, satin laminate Greenlam ₹1,600, acrylic ₹1,800 or PU ₹2,200 per sq.ft.), kitchen hardware as per selection, stone counter, sink, under-cabinet LED, plumbing fit-out; utility units and cloth dryers on both floors.<br>
       <b>Bedrooms (both floors):</b> laminate wardrobes at ₹1,350/sq.ft. (hardware extra, as per selection; acrylic ₹1,800 and PU ₹2,200 as options) in all dress rooms and Bedrooms 1 & 3, dressers in the master dress rooms, beds at ₹1,00,000 each, bedside tables at ₹15,000 per piece and bed-back walls in all six bedrooms; TV units with storage at ₹75,000 (laminate finish) only in Master Bedroom-1 and Bedroom-2 (light unit, ₹40,000), plus the family room upstairs; extra storage in Master Bedroom-1, designed as the parents' room; optional lounge seating and study desks.<br>
