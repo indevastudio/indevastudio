@@ -468,6 +468,23 @@ function bedroomSet(p, room, o){
 const WARD_SPEC = STD.carcass+" Shutters: 18mm HDHMR in 2K PU paint (ICA / Sirca), matt or gloss, in the shade of your choice. SS oval wardrobe tube and internal shelves. Agreed rate ₹2,200/sq.ft. of front area for carcass + PU-finish shutters; wardrobe hardware is listed separately as the standard set at ₹28,420 per wardrobe.";
 const WARD_HW_RATE = 28420;
 const WARD_HW_SPEC = "Standard wardrobe hardware set, per wardrobe: Hettich soft-close hinges 12 × ₹460 = ₹5,520; Hettich Quadro soft-close drawer runners 2 × ₹3,000 = ₹6,000; imported wardrobe handles, 3 ft height, 4 × ₹1,850 = ₹7,400; imported loft handles, 10\" height, 4 × ₹650 = ₹2,600; imported drawer knobs 2 × ₹350 = ₹700; strip lights 2 × ₹2,500 = ₹5,000 (light on 1 side of the cabinet only); miscellaneous hardware ₹1,200. Total ₹28,420 per wardrobe.";
+const WARD_HW_ITEMS = [
+  ["Hinges","Hettich","Soft close","",12,460],
+  ["Drawer on Quadro runners","Hettich","Soft close","",2,3000],
+  ["Handle for wardrobe","Imported","","3 ft height",4,1850],
+  ["Handle for loft","Imported","","10\" height",4,650],
+  ["Handle for drawer","Imported","Knob","",2,350],
+  ["Strip light","—","Light on 1 side of the cabinet only","",2,2500],
+  ["Miscellaneous hardware","—","","",1,1200]
+];
+function wardHwTable(){
+  const tot=WARD_HW_ITEMS.reduce((t,r)=>t+r[4]*r[5],0);
+  return `<div class="divider-note">Wardrobe hardware — reference rates (per wardrobe)</div>
+    <div class="cfg-wrap"><table class="cfg"><thead><tr><th>#</th><th>Item</th><th>Brand</th><th>Type / note</th><th>Size</th><th style="text-align:right">Qty</th><th style="text-align:right">Rate</th><th style="text-align:right">Amount</th></tr></thead><tbody>
+    ${WARD_HW_ITEMS.map((r,i)=>`<tr><td>${i+1}</td><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td style="text-align:right">${r[4]}</td><td style="text-align:right">${fmt(r[5])}</td><td style="text-align:right">${fmt(r[4]*r[5])}</td></tr>`).join('')}
+    <tr><td colspan="7" style="text-align:right;font-weight:600">Total per wardrobe</td><td style="text-align:right;font-weight:700">${fmt(tot)}</td></tr></tbody></table></div>
+    <p class="ref-note" style="margin:-6px 0 14px">For reference: these rates make up the "Wardrobe hardware — standard set" line counted once with each wardrobe below. Final as per the brand and model selected.</p>`;
+}
 const HW_NOTE = " Hardware is listed separately: the standard wardrobe hardware set at ₹28,420 per wardrobe.";
 const WFIN = {
   Laminate:{rate:1350, spec:STD.carcass+" Shutters: 18mm HDHMR with 1mm laminate (Merino / Greenlam), both faces balanced. Laminate woodwork at ₹1,350/sq.ft."+HW_NOTE},
@@ -896,7 +913,7 @@ const CATEGORIES = [
   {id:"c_wood", label:"Woodwork", test:id=>/^(kcab|kbreak|crockery|shoe|foyerwall|lutil|uutil|upuja|vanity|mb1chest)$/.test(id)||/(ward|store|dresser|tv|wall|desk)$/.test(id),
    intro:"Everything made by our carpenters / factory: laminate kitchen, laminate wardrobes, the parents' storage unit, dressers, TV units, pooja unit, crockery, shoe and utility units, feature walls and bed-back panelling, vanities and study desks."},
   {id:"c_hw", label:"Hardware", test:id=>/^hw_/.test(id),
-   intro:"Kitchen hardware estimate with brands: Hettich hinges and drawers, Häfele legs, Moda (or equivalent) accessories, and kitchen spot and strip lights, ₹88,100 in all. Blind-corner and larder pull-outs are optional. Wardrobe hardware is likewise as per selection."},
+   intro:"Kitchen hardware estimate with brands: Hettich hinges and drawers, Häfele legs, Moda (or equivalent) accessories, and kitchen spot and strip lights, ₹88,100 in all. Blind-corner and larder pull-outs are optional. Wardrobe hardware: a standard set at ₹28,420 per wardrobe (Hettich hinges and Quadro drawers, imported handles and knobs, strip lights), itemised below."},
   {id:"c_stone", label:"Stone & Plumbing", test:id=>/^(ktop|kmarble|kplumb)$/.test(id),
    intro:"New marble / stone for the kitchen counter (as per selection, ₹400/sq.ft. for now), its installation, and the kitchen plumbing fit-out on existing points."},
   {id:"c_furn", label:"Loose Furniture", test:id=>/(bed|side|sofa|coffee|lounge)$/.test(id)||id==="dtable",
@@ -933,7 +950,7 @@ function panelCategory(c){
   const bySec=[]; catItems(c).forEach(it=>{ let g=bySec.find(x=>x.sec===it._sec); if(!g){ g={sec:it._sec, items:[]}; bySec.push(g);} g.items.push(it); });
   return `<section class="panel" id="panel-${c.id}" data-trade="1">
     <div class="panel-head"><h2>${c.label}</h2><p>${c.intro} Switching an item on or off here also changes it in its room tab; nothing is counted twice.</p></div>
-    ${c.id==='c_fees'?feeScheduleBlock():''}
+    ${c.id==='c_fees'?feeScheduleBlock():''}${c.id==='c_hw'?wardHwTable():''}
     ${bySec.map(g=>`<div class="divider-note">${g.sec.tab||g.sec.title}</div>`+g.items.map(renderItem).join('')).join('')}
     <div class="subtotal-strip"><span>${c.label} subtotal</span><span class="val">${fmt(catTotal(c))}</span></div>
   </section>`;
@@ -1000,7 +1017,7 @@ function renderSection(s){
     ${KITCHEN_CONFIG.map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table></div>` : '';
   return `<section class="panel" id="panel-${s.id}">
     <div class="panel-head"><h2>${s.title}</h2><p>${s.intro}</p></div>
-    ${hero(s.hero)}${s.hero&&s.hero.length?'<p class="ref-note">Reference photos from Indéva projects and the Indé furniture catalogue — tap to enlarge. Final design is developed for this home.</p>':''}${cfg}
+    ${hero(s.hero)}${s.hero&&s.hero.length?'<p class="ref-note">Reference photos from Indéva projects and the Indé furniture catalogue — tap to enlarge. Final design is developed for this home.</p>':''}${cfg}${(s.id==='lbeds'||s.id==='ubeds')?wardHwTable():''}
     ${s.groups.map(g=>(g.note?`<div class="divider-note">${g.note}</div>`:'')+g.items.map(renderItem).join('')).join('')}
     <div class="subtotal-strip"><span>Section subtotal</span><span class="val">${fmt(secTotal(s))}</span></div>
   </section>`;
@@ -1049,6 +1066,7 @@ function panelCostSheet(){
     <div class="panel-head"><h2>Cost Sheet</h2><p>Built from your current selections. Only the items that are switched on are listed and counted.</p></div>
     ${catSummaryTable()}
     ${rows}
+    <div class="cs-group">${wardHwTable()}</div>
     ${feeScheduleBlock()}
     <div class="grand"><div><div class="label">Grand Total (excl. GST)</div><div class="cap-note">Mr. Mridul · Experion Duplex · Both floors · Revision 1</div></div><div class="value">${fmt(grandTotal())}</div></div>
     <div class="actions"><button class="cta" onclick="window.print()">Print / Save as PDF</button><button class="cta ghost" onclick="resetAll()">Reset to recommended</button></div>
