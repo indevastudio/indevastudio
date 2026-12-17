@@ -510,9 +510,9 @@ const TVLIV = {
   Premium:{rate:150000, spec:"Ceiling-height storage both sides of the TV. "+STD.carcass+" Shutters: 1.2mm acrylic (Rehau / Merino Luxe). Fluted TV back panel, wall-hung console with 2 drawers (Hettich Quadro), Hettich Sensys hinges, Philips LED profile."},
   Standard:{rate:75000, spec:"Wall-mounted TV console with back panel. 18mm HDHMR carcass, 1mm laminate (Merino / Greenlam), 2 drawers on Hettich Quadro, Hettich Sensys hinges. Rate as per Indéva master BOQ reference (drawing room TV unit)."}
 };
-function sofaOpts(n, desc){ return {
+function sofaOpts(n, desc, std){ const sr=std||14427; return {
   Premium:{rate:21640*n, spec:"Kiln-dried hardwood frame, 40-density HR foam with fibre wrap, no-sag springs, fabric from the standard range (D'Decor / Sarom). "+desc+": "+n+" seats at ₹21,640 per seat."},
-  Standard:{rate:14427*n, spec:"Engineered-wood frame, 32-density foam, fabric from the standard range. "+desc+": "+n+" seats at ₹14,427 per seat."}
+  Standard:{rate:sr*n, spec:"Engineered-wood frame, 32-density foam, fabric from the standard range. "+desc+": "+n+" seats at ₹"+sr.toLocaleString("en-IN")+" per seat."}
 };}
 const COFFEE = {
   Premium:{rate:16230, spec:"Marble / sintered-stone top on powder-coated MS frame."},
@@ -604,7 +604,7 @@ const SECTIONS = [
   hero:[],
   groups:[
     {note:"Living room", items:[
-      {id:"lsofa", room:"Living (lower)", name:"Sofa for 9 (7-seater + 2 armchairs)", unit:"set", qty:1, on:true, selected:"Standard", options:sofaOpts(9,"7-seater sofa + 2 armchairs, as per the client brief")},
+      {id:"lsofa", room:"Living (lower)", name:"Sofa for 9 (7-seater + 2 armchairs)", unit:"set", qty:1, on:true, selected:"Standard", options:sofaOpts(9,"7-seater sofa + 2 armchairs, as per the client brief",15000)},
       {id:"lcoffee", room:"Living (lower)", name:"Coffee table", unit:"No.", qty:1, rate:30000, on:true, src:"Agreed rate", spec:COFFEE_SPEC},
       {id:"lwall", room:"Living (lower)", name:"Feature wall behind sofa (14 ft × 9 ft)", unit:"sq.ft.", qty:126, on:true, selected:"Standard", options:PANEL},
     ]},
