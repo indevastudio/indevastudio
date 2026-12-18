@@ -466,15 +466,13 @@ function bedroomSet(p, room, o){
   if(o.desk) a.push({id:p+"desk", room:room, name:"Study desk (4 ft) with drawers", unit:"No.", qty:1, on:false, selected:"Standard", src:"Optional", options:DESK});
   return a;
 }
-const WARD_SPEC = STD.carcass+" Shutters: 18mm HDHMR in 2K PU paint (ICA / Sirca), matt or gloss, in the shade of your choice. SS oval wardrobe tube and internal shelves. Agreed rate ₹2,200/sq.ft. of front area for carcass + PU-finish shutters; wardrobe hardware is listed separately as the standard set at ₹28,420 per wardrobe.";
-const WARD_HW_RATE = 28420;
-const WARD_HW_SPEC = "Standard wardrobe hardware set, per wardrobe: Hettich soft-close hinges 12 × ₹460 = ₹5,520; Hettich Quadro soft-close drawer runners 2 × ₹3,000 = ₹6,000; imported wardrobe handles, 3 ft height, 4 × ₹1,850 = ₹7,400; imported loft handles, 10\" height, 4 × ₹650 = ₹2,600; imported drawer knobs 2 × ₹350 = ₹700; strip lights 2 × ₹2,500 = ₹5,000 (light on 1 side of the cabinet only); miscellaneous hardware ₹1,200. Total ₹28,420 per wardrobe.";
+const WARD_SPEC = STD.carcass+" Shutters: 18mm HDHMR in 2K PU paint (ICA / Sirca), matt or gloss, in the shade of your choice. SS oval wardrobe tube and internal shelves. Agreed rate ₹2,200/sq.ft. of front area for carcass + PU-finish shutters; wardrobe hardware is listed separately as the standard set at ₹25,120 per wardrobe.";
+const WARD_HW_RATE = 25120;
+const WARD_HW_SPEC = "Standard wardrobe hardware set, per wardrobe: Hettich soft-close hinges 12 × ₹460 = ₹5,520; Hettich Quadro soft-close drawer runners 2 × ₹3,000 = ₹6,000; imported wardrobe handles, 3 ft height, 4 × ₹1,850 = ₹7,400; strip lights 2 × ₹2,500 = ₹5,000 (light on 1 side of the cabinet only); miscellaneous hardware ₹1,200. Total ₹25,120 per wardrobe.";
 const WARD_HW_ITEMS = [
   ["Hinges","Hettich","Soft close","",12,460],
   ["Drawer on Quadro runners","Hettich","Soft close","",2,3000],
   ["Handle for wardrobe","Imported","","3 ft height",4,1850],
-  ["Handle for loft","Imported","","10\" height",4,650],
-  ["Handle for drawer","Imported","Knob","",2,350],
   ["Strip light","—","Light on 1 side of the cabinet only","",2,2500],
   ["Miscellaneous hardware","—","","",1,1200]
 ];
@@ -486,7 +484,7 @@ function wardHwTable(){
     <tr><td colspan="7" style="text-align:right;font-weight:600">Total per wardrobe</td><td style="text-align:right;font-weight:700">${fmt(tot)}</td></tr></tbody></table></div>
     <p class="ref-note" style="margin:-6px 0 14px">For reference: these rates make up the "Wardrobe hardware — standard set" line counted once with each wardrobe below. Final as per the brand and model selected.</p>`;
 }
-const HW_NOTE = " Hardware is listed separately: the standard wardrobe hardware set at ₹28,420 per wardrobe.";
+const HW_NOTE = " Hardware is listed separately: the standard wardrobe hardware set at ₹25,120 per wardrobe.";
 const WFIN = {
   Laminate:{rate:1400, spec:STD.carcass+" Shutters: 18mm HDHMR with 1mm laminate (Merino / Greenlam), both faces balanced. Laminate woodwork at ₹1,400/sq.ft."+HW_NOTE},
   Acrylic:{rate:1800, spec:STD.carcass+" Shutters: 18mm HDHMR with 1.2mm acrylic (Rehau / Merino Luxe) front, laminate back, ABS edge. Acrylic-finish woodwork at ₹1,800/sq.ft."+HW_NOTE},
@@ -914,7 +912,7 @@ const CATEGORIES = [
   {id:"c_wood", label:"Woodwork", test:id=>/^(kcab|kbreak|crockery|shoe|foyerwall|lutil|uutil|upuja|vanity|mb1chest)$/.test(id)||/(ward|store|dresser|tv|wall|desk)$/.test(id),
    intro:"Everything made by our carpenters / factory: laminate kitchen, laminate wardrobes, the parents' storage unit, dressers, TV units, pooja unit, crockery, shoe and utility units, feature walls and bed-back panelling, vanities and study desks."},
   {id:"c_hw", label:"Hardware", test:id=>/^hw_/.test(id),
-   intro:"Kitchen hardware estimate with brands: Hettich hinges and drawers, Häfele legs, Moda (or equivalent) accessories, and kitchen spot and strip lights, ₹88,100 in all. Blind-corner and larder pull-outs are optional. Wardrobe hardware: a standard set at ₹28,420 per wardrobe (Hettich hinges and Quadro drawers, imported handles and knobs, strip lights), itemised below."},
+   intro:"Kitchen hardware estimate with brands: Hettich hinges and drawers, Häfele legs, Moda (or equivalent) accessories, and kitchen spot and strip lights, ₹88,100 in all. Blind-corner and larder pull-outs are optional. Wardrobe hardware: a standard set at ₹25,120 per wardrobe (Hettich hinges and Quadro drawers, imported wardrobe handles, strip lights; no loft handles or drawer knobs), itemised below."},
   {id:"c_stone", label:"Stone & Plumbing", test:id=>/^(ktop|kmarble|kplumb)$/.test(id),
    intro:"New marble / stone for the kitchen counter (as per selection, ₹400/sq.ft. for now), its installation, and the kitchen plumbing fit-out on existing points."},
   {id:"c_furn", label:"Loose Furniture", test:id=>/(bed|side|sofa|coffee|lounge)$/.test(id)||id==="dtable",
@@ -966,7 +964,7 @@ const EXCLUSIONS = [
   "Switch plates, MCBs and the distribution board.",
   "Staircase structure and railing work (only the staircase wall panelling is included, as an option).",
   "Bar units.",
-  "Hardware beyond the standard sets: the wardrobe set (₹28,420 per wardrobe) and the kitchen estimate (₹88,100) are billed as per the brand and model finally chosen.",
+  "Hardware beyond the standard sets: the wardrobe set (₹25,120 per wardrobe) and the kitchen estimate (₹88,100) are billed as per the brand and model finally chosen.",
   "Digital door lock.",
   "Paint is taken as a 5,000 sq.ft. lumpsum here; it will be calculated as per actuals.",
   "Any work not listed in this BOQ, and changes requested after approval, are billed separately."
