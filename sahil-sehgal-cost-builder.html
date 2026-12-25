@@ -380,8 +380,8 @@ function catSummaryTable(){
     <tr><td style="text-align:right;font-weight:600">Total</td><td class="num" style="font-weight:700">${fmt(grandTotal())}</td></tr></tbody></table></div>`;
 }
 
-function TABS(){ return [{id:"overview", label:"Overview"}]
-  .concat(SECTIONS.filter(s=>s.tab).map(s=>({id:s.id, label:s.tab})))
+function TABS(){ return [{id:"overview", label:"Overview"}, {id:"sm", label:"Loose Furniture (optional)"}]
+  .concat(SECTIONS.filter(s=>s.tab && s.id!=="sm").map(s=>({id:s.id, label:s.tab})))
   .concat([{id:"costsheet", label:"Cost Sheet"}]); }
 
 function renderTabs(){
@@ -426,6 +426,7 @@ function panelOverview(){
   return `<section class="panel" id="panel-overview">
     <div class="panel-head"><h2>Project Overview</h2>
       <p>Mr. Sahil Sehgal · combined 4 BHK (two merged flats), Empire State, DDA Narela. A complete turnkey interior and renovation, from dismantling to handover: new flooring and tiles throughout, teak doors and a double main door, Century 710 BWP plywood woodwork, a U-shaped kitchen and pooja, aluminium sliding doors and glass partitions, four fully renovated bathrooms, a bar counter, false ceiling, rewiring and lighting. Every line states the material and brand. Switch any line on or off, or pick a finish, and the total updates.</p></div>
+    <div class="item" style="cursor:pointer;border:1.5px solid var(--brass)" onclick="goTo('sm')"><div class="item-top"><div><div class="item-title">Loose furniture — optional, not included</div><div class="item-spec" style="margin:4px 0 0">4 king size beds, bedside tables, sofa set, accent armchairs, coffee table, 6-seater dining and bar stools. Switched off by default; tap here to see and add them.</div></div><div class="toggle-row"><span class="amount">${fmt(SECTIONS.find(s=>s.id==='sm').groups[0].items.reduce((t,i)=>t+amtOf(i),0))}</span></div></div></div>
     <div class="floorplan-wrap"><img src="${REF_IMAGES.plan.src}" onclick="openLightbox('plan')" alt="Proposed 4 BHK combined floor plan"><div class="cap">${REF_IMAGES.plan.cap}</div></div>
     <div class="item"><div class="item-title">How this estimate works</div><div class="item-spec" style="margin-bottom:0">
       <b>Carpet area:</b> approx. 1,600 sq.ft. (two DDA flats), estimated from the plan. Items marked † are billed on the quantity measured on site.<br>
